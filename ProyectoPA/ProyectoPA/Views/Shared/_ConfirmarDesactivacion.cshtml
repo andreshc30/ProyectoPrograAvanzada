@@ -1,0 +1,80 @@
+﻿<div class="modal fade" id="modalDesactivar" tabindex="-1"
+     aria-labelledby="tituloDesactivar" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloDesactivar">
+                    Confirmar desactivación
+                </h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body text-center py-4">
+
+                <div class="text-warning mb-3">
+                    <i class="fa fa-exclamation-circle fa-3x"></i>
+                </div>
+
+                <h5>
+                    @(ViewContext.RouteData.Values["controller"].ToString() == "Resena"
+        ? "¿Deseás desactivar esta reseña para los clientes?"
+        : "¿Deseás desactivar este registro?")
+                </h5>
+
+                <p class="text-muted mb-0">
+                    @(ViewContext.RouteData.Values["controller"].ToString() == "Resena"
+        ? "La reseña no la podran ver los clientes."
+        : "El registro quedará inactivo, pero no se eliminará de la base de datos. Podrás reactivarlo posteriormente.")
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="btnConfirmarDesactivar">
+                    Desactivar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>document.addEventListener("DOMContentLoaded", function () {
+
+        let formularioSeleccionado = null;
+
+        const modal = new bootstrap.Modal(
+            document.getElementById("modalDesactivar")
+        );
+
+        document.querySelectorAll(".form-desactivar")
+            .forEach(function (formulario) {
+
+                formulario.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    formularioSeleccionado = formulario;
+                    modal.show();
+                });
+
+            });
+
+        document.getElementById("btnConfirmarDesactivar")
+            .addEventListener("click", function () {
+
+                if (formularioSeleccionado) {
+                    formularioSeleccionado.submit();
+                }
+
+            });
+    });</script>

@@ -1,0 +1,19 @@
+﻿@model ProyectoPA.Models.PlacaModel
+<div class="container py-5">
+    @Html.Partial("_AdminNav")
+    <h2>Crear Placa</h2>
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false)
+        <div class="mb-3">@Html.LabelFor(x => x.Nombre) @Html.TextBoxFor(x => x.Nombre, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.Nombre)</div>
+        <div class="mb-3">@Html.LabelFor(x => x.Descripcion) @Html.TextBoxFor(x => x.Descripcion, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.Descripcion)</div>
+        <div class="mb-3">@Html.LabelFor(x => x.Material) @Html.TextBoxFor(x => x.Material, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.Material)</div>
+        <div class="mb-3">@Html.LabelFor(x => x.Tamano) @Html.TextBoxFor(x => x.Tamano, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.Tamano)</div>
+        <div class="mb-3">@Html.LabelFor(x => x.Precio) @Html.TextBoxFor(x => x.Precio, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.Precio)</div>
+        <div class="mb-3">@Html.LabelFor(x => x.ImagenNombre) @Html.TextBoxFor(x => x.ImagenNombre, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.ImagenNombre)</div>
+        <div class="mb-3">@Html.LabelFor(x => x.Disponible) @Html.CheckBoxFor(x => x.Disponible, new { @class = "form-check-input" }) @Html.ValidationMessageFor(x => x.Disponible)</div>
+        <div class="mb-3">@Html.LabelFor(x => x.IdCategoria) @Html.TextBoxFor(x => x.IdCategoria, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.IdCategoria)</div>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        @Html.ActionLink("Volver", "MostrarPlacas", null, new { @class = "btn btn-outline-secondary" })
+    }
+</div>

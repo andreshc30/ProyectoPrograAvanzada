@@ -1,0 +1,93 @@
+﻿@model IEnumerable<ProyectoPA.Models.ResenaModel>
+
+<div class="container py-5">
+    @Html.Partial("_AdminNav")
+
+    <h2 class="mb-4">Reseñas</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Comentario</th>
+                    <th>Fecha</th>
+                    <th>Satisfacción</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.NombreUsuario</td>
+                        <td>@item.Comentario</td>
+                        <td>@item.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+
+                        <td style="white-space: nowrap;">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                if (i <= item.Satisfaccion)
+                                {
+                                    <span style="color: #D4AF37;">★</span>
+                                }
+                                else
+                                {
+                                    <span style="color: #CCCCCC;">★</span>
+                                }
+                            }
+                        </td>
+
+                        <td>
+                            @if (item.IdEstado == 1)
+                            {
+                                <span class="badge bg-success">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactivo</span>
+                            }
+                        </td>
+
+                        <td>
+                            @using (Html.BeginForm("CambiarEstado", "Resena",
+                                FormMethod.Post,
+                                new
+                                {
+                                    @class = item.IdEstado == 1
+                                        ? "d-inline form-desactivar"
+                                        : "d-inline"
+                                }))
+                            {
+                                @Html.AntiForgeryToken()
+                                @Html.Hidden("id", item.Id)
+                                @Html.Hidden("estado", item.IdEstado == 1 ? 2 : 1)
+
+                                if (item.IdEstado == 1)
+                                {
+                                    <button type="submit"
+                                            class="btn btn-outline-danger">
+                                        Desactivar
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="submit"
+                                            class="btn btn-outline-success">
+                                        Activar
+                                    </button>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@Html.Partial("~/Views/Shared/_ConfirmarDesactivacion.cshtml")

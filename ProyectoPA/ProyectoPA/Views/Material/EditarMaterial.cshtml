@@ -1,0 +1,15 @@
+﻿@model ProyectoPA.Models.MaterialModel
+<div class="container py-5">
+    @Html.Partial("_AdminNav")
+    <h2>Editar Material</h2>
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false)
+        <div class="mb-3">@Html.LabelFor(x => x.Nombre) @Html.TextBoxFor(x => x.Nombre, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.Nombre)</div>
+        <div class="mb-3">@Html.LabelFor(x => x.Precio) @Html.TextBoxFor(x => x.Precio, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.Precio)</div>
+        @Html.HiddenFor(x => x.Id)
+        <div class="mb-3">@Html.LabelFor(x => x.IdEstado) @Html.DropDownListFor(x => x.IdEstado, new SelectList(new[] { new { Id = 1, Nombre = "Activo" }, new { Id = 2, Nombre = "Inactivo" } }, "Id", "Nombre", Model.IdEstado), new { @class = "form-select" })</div>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        @Html.ActionLink("Volver", "MostrarMateriales", null, new { @class = "btn btn-outline-secondary" })
+    }
+</div>

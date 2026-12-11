@@ -1,0 +1,49 @@
+﻿@model IEnumerable<ProyectoPA.Models.FacturaAdminModel>
+
+<div class="container py-5">
+    @Html.Partial("_AdminNav")
+
+    <h2 class="mb-4">Facturas</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Detalle</th>
+                    <th>Subtotal</th>
+                    <th>Impuestos</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>#@item.Id</td>
+                        <td>@item.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@item.Detalle</td>
+                        <td>₡@item.Subtotal.ToString("N2")</td>
+                        <td>₡@item.Impuestos.ToString("N2")</td>
+                        <td>
+                            <strong>₡@item.Total.ToString("N2")</strong>
+                        </td>
+                        <td>
+                            @if (item.IdEstado == 1)
+                            {
+                                <span class="badge bg-success">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactivo</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+﻿@model ProyectoPA.Models.TamanoModel
+<div class="container py-5">
+    @Html.Partial("_AdminNav")
+    <h2>Crear Tamano</h2>
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false)
+        <div class="mb-3">@Html.LabelFor(x => x.Nombre) @Html.TextBoxFor(x => x.Nombre, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.Nombre)</div>
+        <div class="mb-3">@Html.LabelFor(x => x.Precio) @Html.TextBoxFor(x => x.Precio, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.Precio)</div>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        @Html.ActionLink("Volver", "MostrarTamanos", null, new { @class = "btn btn-outline-secondary" })
+    }
+</div>

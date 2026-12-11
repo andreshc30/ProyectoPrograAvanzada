@@ -1,0 +1,41 @@
+﻿@model IEnumerable<ProyectoPA.Models.PlacaModel>
+<div class="container py-5">
+    @Html.Partial("_AdminNav")
+    <h2>Placas</h2>
+    @Html.ActionLink("Nuevo registro", "CrearPlaca", null, new { @class = "btn btn-primary mb-3" })
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead><tr><th>Id</th><th>Nombre</th><th>Descripcion</th><th>Material</th><th>Tamano</th><th>Precio</th><th>ImagenNombre</th><th>Disponible</th><th>IdCategoria</th><th>IdEstado</th><th>Acciones</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Nombre</td>
+                        <td>@item.Descripcion</td>
+                        <td>@item.Material</td>
+                        <td>@item.Tamano</td>
+                        <td>@item.Precio</td>
+                        <td>@item.ImagenNombre</td>
+                        <td>@item.Disponible</td>
+                        <td>@item.IdCategoria</td>
+                        <td>@(item.IdEstado == 1 ? "Activo" : "Inactivo")</td>
+                        <td>
+                            @Html.ActionLink("Editar", "EditarPlaca", new { id = item.Id }, new { @class = "btn btn-outline-primary" })
+                            @if (item.IdEstado == 1)
+                            {
+                                using (Html.BeginForm("Desactivar", "Placa", FormMethod.Post, new { @class = "d-inline form-desactivar" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("id", item.Id)
+                                    <button class="btn btn-outline-danger" type="submit">Desactivar</button>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@Html.Partial("_ConfirmarDesactivacion")

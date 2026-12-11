@@ -1,0 +1,53 @@
+﻿@model IEnumerable<ProyectoPA.Models.TamanoModel>
+
+<div class="container py-5">
+    @Html.Partial("_AdminNav")
+
+    <h2>Tamaños</h2>
+
+    @Html.ActionLink("Nuevo registro", "CrearTamano", null, new { @class = "btn btn-primary mb-3" })
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Nombre</td>
+                        <td>@item.Precio</td>
+                        <td>@(item.IdEstado == 1 ? "Activo" : "Inactivo")</td>
+                        <td>
+                            @Html.ActionLink("Editar", "EditarTamano", new { id = item.Id }, new { @class = "btn btn-outline-primary" })
+
+                            @if (item.IdEstado == 1)
+                            {
+                                using (Html.BeginForm("Desactivar", "Tamano", FormMethod.Post, new { @class = "d-inline form-desactivar" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("id", item.Id)
+
+                                    <button class="btn btn-outline-danger" type="submit">
+                                        Desactivar
+                                    </button>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@Html.Partial("_ConfirmarDesactivacion")
