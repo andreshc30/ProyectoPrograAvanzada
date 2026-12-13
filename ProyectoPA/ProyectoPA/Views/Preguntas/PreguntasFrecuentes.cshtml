@@ -1,0 +1,111 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Preguntas Frecuentes";
+}
+
+<div class="container-fluid bg-light page-header py-5 mb-5">
+    <div class="container text-center py-4">
+        <span class="text-uppercase text-primary small" style="letter-spacing: 2px;">CENTRO DE AYUDA</span>
+        <h1 class="display-5 animated slideInLeft mb-3">Preguntas Frecuentes</h1>
+        <p class="lead text-secondary mb-0">Encuentra respuestas r&aacute;pidas sobre nuestros productos, pedidos y servicios.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    @if (ViewBag.Message != null && !string.IsNullOrWhiteSpace(ViewBag.Message.ToString()))
+    {
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            @ViewBag.Message
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-9">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-3 p-md-4">
+                    <div class="d-flex align-items-center border-bottom pb-3 mb-3">
+                        <i class="bi bi-question-circle text-primary fs-2 me-3"></i>
+                        <div>
+                            <h2 class="h4 mb-1">Resolvemos tus dudas</h2>
+                            <p class="text-muted mb-0">Conoce m&aacute;s sobre nuestros productos y servicios.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion" id="accordionPreguntas">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFabricacion">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFabricacion" aria-expanded="true" aria-controls="collapseFabricacion">
+                                    <i class="bi bi-clock-history text-primary me-2"></i>
+                                    &iquest;Cu&aacute;nto tarda la fabricaci&oacute;n de una placa?
+                                </button>
+                            </h2>
+                            <div id="collapseFabricacion" class="accordion-collapse collapse show" aria-labelledby="headingFabricacion" data-bs-parent="#accordionPreguntas">
+                                <div class="accordion-body text-secondary">
+                                    La fabricaci&oacute;n de una placa personalizada puede tardar entre 2 y 5 d&iacute;as h&aacute;biles dependiendo del dise&ntilde;o y materiales seleccionados.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingPersonalizar">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePersonalizar" aria-expanded="false" aria-controls="collapsePersonalizar">
+                                    <i class="bi bi-brush text-primary me-2"></i>
+                                    &iquest;Puedo personalizar mi placa?
+                                </button>
+                            </h2>
+                            <div id="collapsePersonalizar" class="accordion-collapse collapse" aria-labelledby="headingPersonalizar" data-bs-parent="#accordionPreguntas">
+                                <div class="accordion-body text-secondary">
+                                    S&iacute;. Puede seleccionar material, tama&ntilde;o, imagen y texto personalizado para crear una placa &uacute;nica.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingPedido">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePedido" aria-expanded="false" aria-controls="collapsePedido">
+                                    <i class="bi bi-box-seam text-primary me-2"></i>
+                                    &iquest;C&oacute;mo puedo consultar el estado de mi pedido?
+                                </button>
+                            </h2>
+                            <div id="collapsePedido" class="accordion-collapse collapse" aria-labelledby="headingPedido" data-bs-parent="#accordionPreguntas">
+                                <div class="accordion-body text-secondary">
+                                    Puede consultar el estado desde su cuenta o comunicarse con nuestro equipo de soporte.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingEnvios">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEnvios" aria-expanded="false" aria-controls="collapseEnvios">
+                                    <i class="bi bi-truck text-primary me-2"></i>
+                                    &iquest;Realizan env&iacute;os?
+                                </button>
+                            </h2>
+                            <div id="collapseEnvios" class="accordion-collapse collapse" aria-labelledby="headingEnvios" data-bs-parent="#accordionPreguntas">
+                                <div class="accordion-body text-secondary">
+                                    S&iacute;. Realizamos env&iacute;os a todo el territorio nacional mediante servicios de entrega asociados.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingAyuda">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAyuda" aria-expanded="false" aria-controls="collapseAyuda">
+                                    <i class="bi bi-headset text-primary me-2"></i>
+                                    &iquest;Qu&eacute; hago si necesito ayuda con mi pedido?
+                                </button>
+                            </h2>
+                            <div id="collapseAyuda" class="accordion-collapse collapse" aria-labelledby="headingAyuda" data-bs-parent="#accordionPreguntas">
+                                <div class="accordion-body text-secondary">
+                                    Puede ponerse en contacto con nuestro equipo de atenci&oacute;n para recibir asistencia personalizada.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

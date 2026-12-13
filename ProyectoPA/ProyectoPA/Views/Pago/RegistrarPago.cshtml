@@ -1,0 +1,193 @@
+@using System.Globalization
+@model ProyectoPA.Models.PagoModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Proceder al Pago";
+}
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-4">
+        Proceder al Pago
+    </h2>
+
+    @if (TempData["ExitoPago"] != null)
+    {
+        <div class="alert alert-success text-center" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["ExitoPago"]
+        </div>
+    }
+
+    @if (TempData["ErrorPago"] != null)
+    {
+        <div class="alert alert-danger text-center" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @TempData["ErrorPago"]
+        </div>
+    }
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-warning" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            @ViewBag.Message
+        </div>
+    }
+
+    @if (Model != null && Model.IdDiseno > 0)
+    {
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h4 class="mb-3">
+                    <i class="bi bi-receipt text-primary me-2"></i>
+                    Resumen del Pedido
+                </h4>
+
+                <p>
+                    <strong>Detalle:</strong>
+                    @Model.Detalle
+                </p>
+
+                <p>
+                    <strong>Texto:</strong>
+                    @Model.Texto
+                </p>
+
+                <hr />
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <strong>Total a Pagar:</strong>
+                    <h4 class="text-primary mb-0">
+                        CRC @Model.Total.ToString("N2", CultureInfo.InvariantCulture)
+                    </h4>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h4 class="mb-3">
+                    <i class="bi bi-geo-alt text-primary me-2"></i>
+                    Direcci&oacute;n de Entrega
+                </h4>
+
+                @if (Model.DireccionCompleta)
+                {
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <strong>Nombre:</strong>
+                            <span>@Model.NombreCompleto</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Provincia:</strong>
+                            <span>@Model.Provincia</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Cant&oacute;n:</strong>
+                            <span>@Model.Canton</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Distrito:</strong>
+                            <span>@Model.Distrito</span>
+                        </div>
+                        <div class="col-12">
+                            <strong>Otras se&ntilde;as:</strong>
+                            <span>@Model.OtrosDetalles</span>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Debes completar tu direcci&oacute;n de entrega
+                        antes de continuar con el pago.
+                    </div>
+
+                    <a href="@Url.Action("VerPerfil", "Usuario")"
+                       class="btn btn-primary">
+                        <i class="bi bi-person-lines-fill me-2"></i>
+                        Completar mi direcci&oacute;n
+                    </a>
+                }
+
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h4 class="mb-3">
+                    <i class="bi bi-credit-card text-primary me-2"></i>
+                    M&eacute;todo de Pago
+                </h4>
+
+                @using (Html.BeginForm("ConfirmarPago", "Pago", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(x => x.IdDiseno)
+
+                    <div class="mb-3">
+
+                        @Html.LabelFor(
+                            x => x.IdMetodoPago,
+                            "Seleccione un m\u00e9todo de pago",
+                            new { @class = "form-label fw-semibold" }
+                        )
+
+                        @Html.DropDownListFor(
+                            x => x.IdMetodoPago,
+                            Model.MetodosPago,
+                            "Seleccione un m\u00e9todo de pago",
+                            new { @class = "form-select" }
+                        )
+
+                        @Html.ValidationMessageFor(
+                            x => x.IdMetodoPago,
+                            "",
+                            new { @class = "text-danger" }
+                        )
+
+                    </div>
+
+                    if (Model.DireccionCompleta)
+                    {
+                        <button type="submit"
+                                id="btnConfirmarPago"
+                                class="btn btn-primary w-100">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Confirmar Pago
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button"
+                                class="btn btn-secondary w-100"
+                                disabled>
+                            <i class="bi bi-lock me-2"></i>
+                            Complete su direcci&oacute;n para continuar
+                        </button>
+                    }
+                }
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle me-2"></i>
+            No se encontr&oacute; informaci&oacute;n del pedido.
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/assets/js/pago.js")"></script>
+}

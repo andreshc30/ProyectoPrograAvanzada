@@ -59,9 +59,15 @@
             <div class="collapse navbar-collapse" id="navbarCollapse">
                 <div class="navbar-nav mx-auto">
                     <a href="@Url.Action("Index", "Home")" class="nav-item nav-link @Activo("Index")" style="color: #D4AF37;">Home</a>
+                    <a href="@Url.Action("ConsultarCarrito", "Carrito")" class="nav-item nav-link @Activo("ConsultarCarrito")" style="color: #D4AF37;">Carrito</a>
                     <a href="@Url.Action("Dashboard", "Home")" class="nav-item nav-link @Activo("Dashboard")" style="color: #D4AF37;">Quienes Somos</a>
                     <a href="@Url.Action("Index", "Catalogo")" class="nav-item nav-link" style="color: #D4AF37;">Catálogo</a>
                     <a href="@Url.Action("Index", "Diseno")" class="nav-item nav-link" style="color: #D4AF37;">Diseñar</a>
+                    <a href="@Url.Action("PreguntasFrecuentes", "Preguntas")"
+                       class="nav-item nav-link"
+                       style="color: #D4AF37;">
+                        Preguntas Frecuentes
+                    </a>
 
                     @if (Convert.ToString(Session["NombreRol"]) == "Administrador")
                     {

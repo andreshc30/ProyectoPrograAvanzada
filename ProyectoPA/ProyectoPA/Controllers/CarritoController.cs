@@ -6,36 +6,56 @@ using System.Web;
 using System.Web.Mvc;
 using ProyectoPA.EF;
 using ProyectoPA.Models;
-
+using ProyectoPA.Services;
 
 namespace ProyectoPA.Controllers
 {
     public class CarritoController : Controller
-
-
-    #region Consultar Carrito
     {
+        private readonly ImpuestoService impuestoService =
+            new ImpuestoService();
+
+        #region Consultar Carrito
+
         [HttpGet]
         public ActionResult ConsultarCarrito()
         {
             try
             {
-                FIDE_DBEntities context = new FIDE_DBEntities();
+                using (var context = new FIDE_DBEntities())
                 {
-                    var datos = context.SP_CONSULTAR_CARRITO().ToList();
+                    var datos = context.SP_CONSULTAR_CARRITO()
+                        .ToList();
 
-                    var modelo = datos.Select(x => new CarritoModel
+                    var modelo = datos.Select(x =>
                     {
-                        IdDiseno = x.ID_DISENO,
-                        Imagen = x.IMAGEN,
-                        Texto = x.TEXTO,
-                        Material = x.MATERIAL,
-                        PrecioMaterial = x.PRECIO_MATERIAL,
-                        Tamano = x.TAMANO,
-                        PrecioTamano = x.PRECIO_TAMANO,
-                        Subtotal = x.PRECIO_MATERIAL + x.PRECIO_TAMANO,
-                        IVA = (x.PRECIO_MATERIAL + x.PRECIO_TAMANO) * 0.13m,
-                        Total = (x.PRECIO_MATERIAL + x.PRECIO_TAMANO) * 1.13m
+                        decimal subtotal =
+                            x.PRECIO_MATERIAL +
+                            x.PRECIO_TAMANO;
+
+                        decimal iva =
+                            impuestoService.CalcularIVA(subtotal);
+
+                        decimal total =
+                            subtotal + iva;
+
+                        return new CarritoModel
+                        {
+                            IdDiseno = x.ID_DISENO,
+                            Imagen = x.IMAGEN,
+                            Texto = x.TEXTO,
+
+                            Material = x.MATERIAL,
+                            PrecioMaterial = x.PRECIO_MATERIAL,
+
+                            Tamano = x.TAMANO,
+                            PrecioTamano = x.PRECIO_TAMANO,
+
+                            Subtotal = subtotal,
+                            IVA = iva,
+                            Total = total
+                        };
+
                     }).ToList();
 
                     return View(modelo);
@@ -43,47 +63,54 @@ namespace ProyectoPA.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Message = ex.Message;
+                ViewBag.Message =
+                    "Ocurrió un error al consultar el carrito.";
 
                 return View(new List<CarritoModel>());
             }
         }
 
-    #endregion
+        #endregion
 
-        #region Consultar Carrito
+        #region Eliminar Diseño
+
         [HttpGet]
         public ActionResult EliminarDiseno(int id)
         {
             try
             {
-                FIDE_DBEntities context = new FIDE_DBEntities();
-
-                var diseno = context.FIDE_DISENO_TB
-                                    .Where(x => x.ID_DISENO == id)
-                                    .FirstOrDefault();
-
-                if (diseno != null)
+                using (var context = new FIDE_DBEntities())
                 {
-                    context.FIDE_DISENO_TB.Remove(diseno);
+                    var diseno = context.FIDE_DISENO_TB
+                        .FirstOrDefault(x => x.ID_DISENO == id);
 
-                    context.SaveChanges();
+                    if (diseno != null)
+                    {
+                        context.FIDE_DISENO_TB.Remove(diseno);
+                        context.SaveChanges();
+                    }
                 }
 
-                return RedirectToAction("ConsultarCarrito", "Carrito");
+                return RedirectToAction(
+                    "ConsultarCarrito",
+                    "Carrito"
+                );
             }
             catch (Exception ex)
             {
-                ViewBag.Message = ex.Message;
+                TempData["ErrorCarrito"] =
+                    "No fue posible eliminar el diseño.";
 
-                return RedirectToAction("ConsultarCarrito", "Carrito");
+                return RedirectToAction(
+                    "ConsultarCarrito",
+                    "Carrito"
+                );
             }
         }
 
         #endregion
 
-
-        #region Facrurar Pedido
+        #region Facturar Pedido
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -91,31 +118,50 @@ namespace ProyectoPA.Controllers
         {
             try
             {
-                FIDE_DBEntities context = new FIDE_DBEntities();
-
-                var diseno = context.SP_CONSULTAR_CARRITO()
-                                    .FirstOrDefault();
-
-                if (diseno != null)
+                using (var context = new FIDE_DBEntities())
                 {
+                    var diseno = context.SP_CONSULTAR_CARRITO()
+                        .FirstOrDefault();
+
+                    if (diseno == null)
+                    {
+                        TempData["ErrorCarrito"] =
+                            "No existen diseños para facturar.";
+
+                        return RedirectToAction(
+                            "ConsultarCarrito",
+                            "Carrito"
+                        );
+                    }
+
                     decimal subtotal =
                         diseno.PRECIO_MATERIAL +
                         diseno.PRECIO_TAMANO;
 
                     decimal iva =
-                        subtotal * 0.13m;
+                        impuestoService.CalcularIVA(subtotal);
 
                     decimal total =
                         subtotal + iva;
 
-                    var resultado =
-                        context.SP_REGISTRAR_FACTURA(
-                            "Placa Personalizada",
-                            subtotal,
-                            iva,
-                            total,
-                            diseno.ID_DISENO
-                        ).FirstOrDefault();
+                    var resultado = context.SP_REGISTRAR_FACTURA(
+                        "Placa Personalizada",
+                        subtotal,
+                        iva,
+                        total,
+                        diseno.ID_DISENO
+                    ).FirstOrDefault();
+
+                    if (resultado == null)
+                    {
+                        TempData["ErrorCarrito"] =
+                            "No fue posible registrar la factura.";
+
+                        return RedirectToAction(
+                            "ConsultarCarrito",
+                            "Carrito"
+                        );
+                    }
 
                     return RedirectToAction(
                         "ConsultarFactura",
@@ -123,26 +169,21 @@ namespace ProyectoPA.Controllers
                         new
                         {
                             id = Convert.ToInt32(resultado)
-                        });
+                        }
+                    );
                 }
-
-                ViewBag.Message =
-                    "No existen diseños para facturar.";
-
-                return RedirectToAction(
-                    "ConsultarCarrito");
             }
             catch (Exception ex)
             {
-                ViewBag.Message = ex.Message;
+                TempData["ErrorCarrito"] =
+                    "Ocurrió un error al facturar el pedido.";
 
                 return RedirectToAction(
-                    "ConsultarCarrito");
+                    "ConsultarCarrito",
+                    "Carrito"
+                );
             }
         }
-
-
-
-    }
         #endregion
+    }
 }

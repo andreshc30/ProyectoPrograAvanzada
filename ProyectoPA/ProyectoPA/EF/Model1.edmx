@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="FIDE_DBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="FIDE_DBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="FIDE_CANTON_TB">
           <Key>
             <PropertyRef Name="ID_CANTON" />
@@ -616,11 +616,102 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="SP_ADMIN_CREAR_CATEGORIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
+          <Parameter Name="DESCRIPCION" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_CREAR_MATERIALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MATERIAL" Type="nvarchar" Mode="In" />
+          <Parameter Name="PRECIO" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_CREAR_PLACAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
+          <Parameter Name="DESCRIPCION" Type="nvarchar" Mode="In" />
+          <Parameter Name="MATERIAL" Type="nvarchar" Mode="In" />
+          <Parameter Name="TAMANO" Type="int" Mode="In" />
+          <Parameter Name="PRECIO" Type="decimal" Mode="In" />
+          <Parameter Name="IMAGEN_NOMBRE" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="DISPONIBLE" Type="bit" Mode="In" />
+          <Parameter Name="ID_CATEGORIA" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_CREAR_TAMANOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TAMANO" Type="nvarchar" Mode="In" />
+          <Parameter Name="PRECIO" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_DESACTIVAR_CATEGORIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_DESACTIVAR_MATERIALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_DESACTIVAR_PLACAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_DESACTIVAR_TAMANOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_EDITAR_CATEGORIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+          <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
+          <Parameter Name="DESCRIPCION" Type="nvarchar" Mode="In" />
+          <Parameter Name="ID_ESTADO" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_EDITAR_MATERIALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+          <Parameter Name="MATERIAL" Type="nvarchar" Mode="In" />
+          <Parameter Name="PRECIO" Type="decimal" Mode="In" />
+          <Parameter Name="ID_ESTADO" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_EDITAR_PLACAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+          <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
+          <Parameter Name="DESCRIPCION" Type="nvarchar" Mode="In" />
+          <Parameter Name="MATERIAL" Type="nvarchar" Mode="In" />
+          <Parameter Name="TAMANO" Type="int" Mode="In" />
+          <Parameter Name="PRECIO" Type="decimal" Mode="In" />
+          <Parameter Name="IMAGEN_NOMBRE" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="DISPONIBLE" Type="bit" Mode="In" />
+          <Parameter Name="ID_CATEGORIA" Type="int" Mode="In" />
+          <Parameter Name="ID_ESTADO" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_EDITAR_TAMANOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+          <Parameter Name="TAMANO" Type="nvarchar" Mode="In" />
+          <Parameter Name="PRECIO" Type="decimal" Mode="In" />
+          <Parameter Name="ID_ESTADO" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_ESTADO_RESENA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+          <Parameter Name="ESTADO" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_LISTAR_CATEGORIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SP_ADMIN_LISTAR_FACTURAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SP_ADMIN_LISTAR_MATERIALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SP_ADMIN_LISTAR_PLACAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SP_ADMIN_LISTAR_RESENAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SP_ADMIN_LISTAR_TAMANOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SP_ADMIN_LISTAR_VENTAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SP_ADMIN_OBTENER_CATEGORIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_OBTENER_MATERIALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_OBTENER_PLACAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_ADMIN_OBTENER_TAMANOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+        </Function>
         <Function Name="SP_ASIGNAR_ROL_USUARIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID_USUARIO" Type="int" Mode="In" />
           <Parameter Name="ID_ROL" Type="int" Mode="In" />
         </Function>
         <Function Name="SP_CONSULTAR_CARRITO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SP_CONSULTAR_DIRECCION_USUARIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID_USUARIO" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_CONSULTAR_METODOS_PAGO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="SP_CREAR_USUARIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="CEDULA" Type="nvarchar" Mode="In" />
           <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
@@ -839,8 +930,7 @@
             <End Role="FIDE_USUARIO_TB" EntitySet="FIDE_USUARIO_TB" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="FIDE_DBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -1702,7 +1792,7 @@
             <Parameter Name="ID_DIRECCION" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="SP_DESACTIVAR_USUARIO">
-            <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="SP_EDITAR_USUARIO" ReturnType="Collection(Int32)">
             <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
@@ -1723,7 +1813,7 @@
           <FunctionImport Name="SP_LISTAR_USUARIOS" ReturnType="Collection(FIDE_DBModel.SP_LISTAR_USUARIOS_Result)" />
           <FunctionImport Name="SP_LISTAR_USUARIOS_ROLES" ReturnType="Collection(FIDE_DBModel.SP_LISTAR_USUARIOS_ROLES_Result)" />
           <FunctionImport Name="SP_OBTENER_USUARIO" ReturnType="Collection(FIDE_DBModel.SP_OBTENER_USUARIO_Result)">
-            <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="SP_QUITAR_ROL_USUARIO">
             <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
@@ -1745,7 +1835,98 @@
             <Parameter Name="CONTRASENA" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="SP_ROLES_USUARIO" ReturnType="Collection(FIDE_DBModel.SP_ROLES_USUARIO_Result)">
-            <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_CONSULTAR_DIRECCION_USUARIO" ReturnType="Collection(FIDE_DBModel.SP_CONSULTAR_DIRECCION_USUARIO_Result)">
+          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_CONSULTAR_METODOS_PAGO" ReturnType="Collection(FIDE_DBModel.SP_CONSULTAR_METODOS_PAGO_Result)" />
+          <FunctionImport Name="SP_ADMIN_CREAR_CATEGORIAS">
+            <Parameter Name="NOMBRE" Mode="In" Type="String" />
+            <Parameter Name="DESCRIPCION" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_CREAR_MATERIALES">
+            <Parameter Name="MATERIAL" Mode="In" Type="String" />
+            <Parameter Name="PRECIO" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_CREAR_PLACAS">
+            <Parameter Name="NOMBRE" Mode="In" Type="String" />
+            <Parameter Name="DESCRIPCION" Mode="In" Type="String" />
+            <Parameter Name="MATERIAL" Mode="In" Type="String" />
+            <Parameter Name="TAMANO" Mode="In" Type="Int32" />
+            <Parameter Name="PRECIO" Mode="In" Type="Decimal" />
+            <Parameter Name="IMAGEN_NOMBRE" Mode="In" Type="String" />
+            <Parameter Name="DISPONIBLE" Mode="In" Type="Boolean" />
+            <Parameter Name="ID_CATEGORIA" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_CREAR_TAMANOS">
+            <Parameter Name="TAMANO" Mode="In" Type="String" />
+            <Parameter Name="PRECIO" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_DESACTIVAR_CATEGORIAS">
+          <Parameter Name="ID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_DESACTIVAR_MATERIALES">
+          <Parameter Name="ID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_DESACTIVAR_PLACAS">
+          <Parameter Name="ID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_DESACTIVAR_TAMANOS">
+          <Parameter Name="ID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_EDITAR_CATEGORIAS">
+            <Parameter Name="ID" Mode="In" Type="Int32" />
+            <Parameter Name="NOMBRE" Mode="In" Type="String" />
+            <Parameter Name="DESCRIPCION" Mode="In" Type="String" />
+            <Parameter Name="ID_ESTADO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_EDITAR_MATERIALES">
+            <Parameter Name="ID" Mode="In" Type="Int32" />
+            <Parameter Name="MATERIAL" Mode="In" Type="String" />
+            <Parameter Name="PRECIO" Mode="In" Type="Decimal" />
+            <Parameter Name="ID_ESTADO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_EDITAR_PLACAS">
+            <Parameter Name="ID" Mode="In" Type="Int32" />
+            <Parameter Name="NOMBRE" Mode="In" Type="String" />
+            <Parameter Name="DESCRIPCION" Mode="In" Type="String" />
+            <Parameter Name="MATERIAL" Mode="In" Type="String" />
+            <Parameter Name="TAMANO" Mode="In" Type="Int32" />
+            <Parameter Name="PRECIO" Mode="In" Type="Decimal" />
+            <Parameter Name="IMAGEN_NOMBRE" Mode="In" Type="String" />
+            <Parameter Name="DISPONIBLE" Mode="In" Type="Boolean" />
+            <Parameter Name="ID_CATEGORIA" Mode="In" Type="Int32" />
+            <Parameter Name="ID_ESTADO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_EDITAR_TAMANOS">
+            <Parameter Name="ID" Mode="In" Type="Int32" />
+            <Parameter Name="TAMANO" Mode="In" Type="String" />
+            <Parameter Name="PRECIO" Mode="In" Type="Decimal" />
+            <Parameter Name="ID_ESTADO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_ESTADO_RESENA">
+            <Parameter Name="ID" Mode="In" Type="Int32" />
+            <Parameter Name="ESTADO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_LISTAR_CATEGORIAS" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_LISTAR_CATEGORIAS_Result)" />
+          <FunctionImport Name="SP_ADMIN_LISTAR_FACTURAS" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_LISTAR_FACTURAS_Result)" />
+          <FunctionImport Name="SP_ADMIN_LISTAR_MATERIALES" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_LISTAR_MATERIALES_Result)" />
+          <FunctionImport Name="SP_ADMIN_LISTAR_PLACAS" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_LISTAR_PLACAS_Result)" />
+          <FunctionImport Name="SP_ADMIN_LISTAR_RESENAS" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_LISTAR_RESENAS_Result)" />
+          <FunctionImport Name="SP_ADMIN_LISTAR_TAMANOS" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_LISTAR_TAMANOS_Result)" />
+          <FunctionImport Name="SP_ADMIN_LISTAR_VENTAS" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_LISTAR_VENTAS_Result)" />
+          <FunctionImport Name="SP_ADMIN_OBTENER_CATEGORIAS" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_OBTENER_CATEGORIAS_Result)">
+          <Parameter Name="ID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_OBTENER_MATERIALES" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_OBTENER_MATERIALES_Result)">
+          <Parameter Name="ID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_OBTENER_PLACAS" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_OBTENER_PLACAS_Result)">
+          <Parameter Name="ID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ADMIN_OBTENER_TAMANOS" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_OBTENER_TAMANOS_Result)">
+          <Parameter Name="ID" Mode="In" Type="Int32" />
           </FunctionImport>
         </EntityContainer>
         <ComplexType Name="SP_CONSULTAR_CARRITO_Result">
@@ -1809,6 +1990,108 @@
           <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
           <Property Type="Int32" Name="ID_ROL" Nullable="false" />
           <Property Type="String" Name="ROL" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="SP_CONSULTAR_DIRECCION_USUARIO_Result">
+          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
+          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="PRIMER_APELLIDO" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="SEGUNDO_APELLIDO" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="ID_DIRECCION" Nullable="true" />
+          <Property Type="String" Name="PROVINCIA" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="CANTON" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DISTRITO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="OTROS_DETALLES" Nullable="true" MaxLength="200" />
+        </ComplexType>
+        <ComplexType Name="SP_CONSULTAR_METODOS_PAGO_Result">
+          <Property Type="Int32" Name="ID_METODO_PAGO" Nullable="false" />
+          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="SP_ADMIN_LISTAR_CATEGORIAS_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="200" />
+          <Property Type="Int32" Name="IdEstado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_ADMIN_LISTAR_FACTURAS_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="DateTime" Name="Fecha" Nullable="false" Precision="23" />
+          <Property Type="String" Name="Detalle" Nullable="true" MaxLength="100" />
+          <Property Type="Decimal" Name="Subtotal" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="Impuestos" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="Total" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="IdEstado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_ADMIN_LISTAR_MATERIALES_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="Precio" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="IdEstado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_ADMIN_LISTAR_PLACAS_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="Material" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Tamano" Nullable="true" />
+          <Property Type="Decimal" Name="Precio" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="ImagenNombre" Nullable="true" />
+          <Property Type="Boolean" Name="Disponible" Nullable="false" />
+          <Property Type="Int32" Name="IdCategoria" Nullable="false" />
+          <Property Type="Int32" Name="IdEstado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_ADMIN_LISTAR_RESENAS_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="Usuario" Nullable="false" />
+          <Property Type="String" Name="NombreUsuario" Nullable="false" MaxLength="152" />
+          <Property Type="String" Name="Comentario" Nullable="false" />
+          <Property Type="DateTime" Name="Fecha" Nullable="false" Precision="23" />
+          <Property Type="Int32" Name="Satisfaccion" Nullable="false" />
+          <Property Type="Int32" Name="IdEstado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_ADMIN_LISTAR_TAMANOS_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="30" />
+          <Property Type="Decimal" Name="Precio" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="IdEstado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_ADMIN_LISTAR_VENTAS_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="Factura" Nullable="false" />
+          <Property Type="Int32" Name="MetodoPago" Nullable="false" />
+          <Property Type="String" Name="NombreMetodoPago" Nullable="false" MaxLength="50" />
+          <Property Type="DateTime" Name="Fecha" Nullable="false" Precision="23" />
+          <Property Type="Decimal" Name="Monto" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="IdEstado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_ADMIN_OBTENER_CATEGORIAS_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="200" />
+          <Property Type="Int32" Name="IdEstado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_ADMIN_OBTENER_MATERIALES_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="Precio" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="IdEstado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_ADMIN_OBTENER_PLACAS_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="Material" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Tamano" Nullable="true" />
+          <Property Type="Decimal" Name="Precio" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="ImagenNombre" Nullable="true" />
+          <Property Type="Boolean" Name="Disponible" Nullable="false" />
+          <Property Type="Int32" Name="IdCategoria" Nullable="false" />
+          <Property Type="Int32" Name="IdEstado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_ADMIN_OBTENER_TAMANOS_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="30" />
+          <Property Type="Decimal" Name="Precio" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="IdEstado" Nullable="false" />
         </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2119,6 +2402,173 @@
                 <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
                 <ScalarProperty Name="ID_ROL" ColumnName="ID_ROL" />
                 <ScalarProperty Name="ROL" ColumnName="ROL" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_CONSULTAR_DIRECCION_USUARIO" FunctionName="FIDE_DBModel.Store.SP_CONSULTAR_DIRECCION_USUARIO">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_CONSULTAR_DIRECCION_USUARIO_Result">
+                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+                <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
+                <ScalarProperty Name="SEGUNDO_APELLIDO" ColumnName="SEGUNDO_APELLIDO" />
+                <ScalarProperty Name="ID_DIRECCION" ColumnName="ID_DIRECCION" />
+                <ScalarProperty Name="PROVINCIA" ColumnName="PROVINCIA" />
+                <ScalarProperty Name="CANTON" ColumnName="CANTON" />
+                <ScalarProperty Name="DISTRITO" ColumnName="DISTRITO" />
+                <ScalarProperty Name="OTROS_DETALLES" ColumnName="OTROS_DETALLES" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_CONSULTAR_METODOS_PAGO" FunctionName="FIDE_DBModel.Store.SP_CONSULTAR_METODOS_PAGO">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_CONSULTAR_METODOS_PAGO_Result">
+                <ScalarProperty Name="ID_METODO_PAGO" ColumnName="ID_METODO_PAGO" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_CATEGORIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_CATEGORIAS" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_MATERIALES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_MATERIALES" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_PLACAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_PLACAS" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_TAMANOS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_TAMANOS" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_DESACTIVAR_CATEGORIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_DESACTIVAR_CATEGORIAS" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_DESACTIVAR_MATERIALES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_DESACTIVAR_MATERIALES" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_DESACTIVAR_PLACAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_DESACTIVAR_PLACAS" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_DESACTIVAR_TAMANOS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_DESACTIVAR_TAMANOS" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_EDITAR_CATEGORIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_EDITAR_CATEGORIAS" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_EDITAR_MATERIALES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_EDITAR_MATERIALES" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_EDITAR_PLACAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_EDITAR_PLACAS" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_EDITAR_TAMANOS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_EDITAR_TAMANOS" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_ESTADO_RESENA" FunctionName="FIDE_DBModel.Store.SP_ADMIN_ESTADO_RESENA" />
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_CATEGORIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_CATEGORIAS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_CATEGORIAS_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_FACTURAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_FACTURAS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_FACTURAS_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Detalle" ColumnName="Detalle" />
+                <ScalarProperty Name="Subtotal" ColumnName="Subtotal" />
+                <ScalarProperty Name="Impuestos" ColumnName="Impuestos" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_MATERIALES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_MATERIALES">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_MATERIALES_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_PLACAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_PLACAS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_PLACAS_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Material" ColumnName="Material" />
+                <ScalarProperty Name="Tamano" ColumnName="Tamano" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+                <ScalarProperty Name="ImagenNombre" ColumnName="ImagenNombre" />
+                <ScalarProperty Name="Disponible" ColumnName="Disponible" />
+                <ScalarProperty Name="IdCategoria" ColumnName="IdCategoria" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_RESENAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_RESENAS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_RESENAS_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Usuario" ColumnName="Usuario" />
+                <ScalarProperty Name="NombreUsuario" ColumnName="NombreUsuario" />
+                <ScalarProperty Name="Comentario" ColumnName="Comentario" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Satisfaccion" ColumnName="Satisfaccion" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_TAMANOS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_TAMANOS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_TAMANOS_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_VENTAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_VENTAS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_VENTAS_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Factura" ColumnName="Factura" />
+                <ScalarProperty Name="MetodoPago" ColumnName="MetodoPago" />
+                <ScalarProperty Name="NombreMetodoPago" ColumnName="NombreMetodoPago" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Monto" ColumnName="Monto" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_OBTENER_CATEGORIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_OBTENER_CATEGORIAS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_OBTENER_CATEGORIAS_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_OBTENER_MATERIALES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_OBTENER_MATERIALES">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_OBTENER_MATERIALES_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_OBTENER_PLACAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_OBTENER_PLACAS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_OBTENER_PLACAS_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Material" ColumnName="Material" />
+                <ScalarProperty Name="Tamano" ColumnName="Tamano" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+                <ScalarProperty Name="ImagenNombre" ColumnName="ImagenNombre" />
+                <ScalarProperty Name="Disponible" ColumnName="Disponible" />
+                <ScalarProperty Name="IdCategoria" ColumnName="IdCategoria" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_ADMIN_OBTENER_TAMANOS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_OBTENER_TAMANOS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_OBTENER_TAMANOS_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
