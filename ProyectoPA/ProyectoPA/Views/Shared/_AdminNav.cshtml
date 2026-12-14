@@ -1,12 +1,60 @@
-﻿@{ var controlador = Convert.ToString(ViewContext.RouteData.Values["controller"]); }
-<div class="card border-0 shadow-sm mb-4"><div class="card-body"><div class="d-flex flex-wrap gap-2">
-<a href="@Url.Action("Index", "SuperAdmin")" class="btn @(controlador == "SuperAdmin" ? "btn-primary" : "btn-outline-primary")">Resumen</a>
-<a href="@Url.Action("MostrarUsuarios", "Usuario")" class="btn @(controlador == "Usuario" ? "btn-primary" : "btn-outline-primary")">Usuarios</a>
-<a href="@Url.Action("MostrarCategorias", "Categoria")" class="btn @(controlador == "Categoria" ? "btn-primary" : "btn-outline-primary")">Categorias</a>
-<a href="@Url.Action("MostrarMateriales", "Material")" class="btn @(controlador == "Material" ? "btn-primary" : "btn-outline-primary")">Materiales</a>
-<a href="@Url.Action("MostrarTamanos", "Tamano")" class="btn @(controlador == "Tamano" ? "btn-primary" : "btn-outline-primary")">Tamanos</a>
-<a href="@Url.Action("MostrarPlacas", "Placa")" class="btn @(controlador == "Placa" ? "btn-primary" : "btn-outline-primary")">Placas</a>
-<a href="@Url.Action("MostrarVentas", "Venta")" class="btn @(controlador == "Venta" ? "btn-primary" : "btn-outline-primary")">Ventas</a>
-<a href="@Url.Action("MostrarResenas", "Resena")" class="btn @(controlador == "Resena" ? "btn-primary" : "btn-outline-primary")">Resenas</a>
-<a href="@Url.Action("MostrarFacturas", "FacturaAdmin")" class="btn @(controlador == "FacturaAdmin" ? "btn-primary" : "btn-outline-primary")">Facturas</a>
-</div></div></div>
+﻿@{
+    var controlador = Convert.ToString(ViewContext.RouteData.Values["controller"]);
+}
+
+<div class="card border-0 shadow-sm mb-3">
+
+    <div class="card-body p-2">
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <a href="@Url.Action("Index", "SuperAdmin")"
+               class="btn @(controlador == "SuperAdmin" ? "btn-primary" : "btn-outline-primary")">
+                Resumen
+            </a>
+
+            <a href="@Url.Action("MostrarUsuarios", "Usuario")"
+               class="btn @(controlador == "Usuario" ? "btn-primary" : "btn-outline-primary")">
+                Usuarios
+            </a>
+
+            <a href="@Url.Action("MostrarCategorias", "Categoria")"
+               class="btn @(controlador == "Categoria" ? "btn-primary" : "btn-outline-primary")">
+                Categorías
+            </a>
+
+            <a href="@Url.Action("MostrarMateriales", "Material")"
+               class="btn @(controlador == "Material" ? "btn-primary" : "btn-outline-primary")">
+                Materiales
+            </a>
+
+            <a href="@Url.Action("MostrarTamanos", "Tamano")"
+               class="btn @(controlador == "Tamano" ? "btn-primary" : "btn-outline-primary")">
+                Tamaños
+            </a>
+
+            <a href="@Url.Action("MostrarPlacas", "Placa")"
+               class="btn @(controlador == "Placa" ? "btn-primary" : "btn-outline-primary")">
+                Placas
+            </a>
+
+            <a href="@Url.Action("MostrarVentas", "Venta")"
+               class="btn @(controlador == "Venta" ? "btn-primary" : "btn-outline-primary")">
+                Ventas
+            </a>
+
+            <a href="@Url.Action("MostrarResenas", "Resena")"
+               class="btn @(controlador == "Resena" ? "btn-primary" : "btn-outline-primary")">
+                Reseñas
+            </a>
+
+            <a href="@Url.Action("MostrarFacturas", "FacturaAdmin")"
+               class="btn @(controlador == "FacturaAdmin" ? "btn-primary" : "btn-outline-primary")">
+                Facturas
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
