@@ -50,18 +50,50 @@ namespace ProyectoPA.Controllers
 
                 using (var context = new FIDE_DBEntities())
                 {
-                    context.FIDE_DISENO_TB.Add(new FIDE_DISENO_TB
+                    if (Session["IdUsuario"] == null)
+                    {
+                        return RedirectToAction("Login", "Home");
+                    }
+
+                    int idUsuario =
+                        Convert.ToInt32(Session["IdUsuario"]);
+
+                    string claveCarrito = "Carrito_" + idUsuario;
+
+                    var nuevoDiseno = new FIDE_DISENO_TB
                     {
                         ID_MATERIAL = model.IdMaterial,
                         ID_TAMANO = model.IdTamano,
                         TEXTO = model.Texto,
                         IMAGEN = rutaImagen,
                         ID_ESTADO = 1
-                    });
-                    var response = context.SaveChanges();
+                    };
+
+                    context.FIDE_DISENO_TB.Add(nuevoDiseno);
+
+                    int response = context.SaveChanges();
 
                     if (response > 0)
-                        return RedirectToAction("ConsultarCarrito", "Carrito");
+                    {
+                        
+                        var carrito =
+                            Session[claveCarrito] as List<int>
+                            ?? new List<int>();
+
+                       
+                        if (!carrito.Contains(nuevoDiseno.ID_DISENO))
+                        {
+                            carrito.Add(nuevoDiseno.ID_DISENO);
+                        }
+
+                     
+                        Session[claveCarrito] = carrito;
+
+                        return RedirectToAction(
+                            "ConsultarCarrito",
+                            "Carrito"
+                        );
+                    }
                 }
 
                 ViewBag.Message = "No se registró el diseño de la placa.";

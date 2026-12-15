@@ -22,11 +22,29 @@ namespace ProyectoPA.Controllers
         {
             try
             {
+                
+                if (Session["IdUsuario"] == null)
+                {
+                    return RedirectToAction("Login", "Home");
+                }
+
+                int idUsuario = Convert.ToInt32(Session["IdUsuario"]);
+
+                
+                string claveCarrito = "Carrito_" + idUsuario;
+
+                
+                var idsCarrito = Session[claveCarrito] as List<int>
+                                 ?? new List<int>();
+
                 using (var context = new FIDE_DBEntities())
                 {
+                    
                     var datos = context.SP_CONSULTAR_CARRITO()
+                        .Where(x => idsCarrito.Contains(x.ID_DISENO))
                         .ToList();
 
+                   
                     var modelo = datos.Select(x =>
                     {
                         decimal subtotal =
@@ -42,17 +60,23 @@ namespace ProyectoPA.Controllers
                         return new CarritoModel
                         {
                             IdDiseno = x.ID_DISENO,
+
                             Imagen = x.IMAGEN,
+
                             Texto = x.TEXTO,
 
                             Material = x.MATERIAL,
+
                             PrecioMaterial = x.PRECIO_MATERIAL,
 
                             Tamano = x.TAMANO,
+
                             PrecioTamano = x.PRECIO_TAMANO,
 
                             Subtotal = subtotal,
+
                             IVA = iva,
+
                             Total = total
                         };
 
@@ -79,17 +103,68 @@ namespace ProyectoPA.Controllers
         {
             try
             {
+               
+                if (Session["IdUsuario"] == null)
+                {
+                    return RedirectToAction("Login", "Home");
+                }
+
+                int idUsuario = Convert.ToInt32(Session["IdUsuario"]);
+
+               
+                string claveCarrito = "Carrito_" + idUsuario;
+
+            
+                var carrito = Session[claveCarrito] as List<int>
+                              ?? new List<int>();
+
+                if (!carrito.Contains(id))
+                {
+                    TempData["ErrorCarrito"] =
+                        "El diseño seleccionado no pertenece a tu carrito.";
+
+                    return RedirectToAction(
+                        "ConsultarCarrito",
+                        "Carrito"
+                    );
+                }
+
                 using (var context = new FIDE_DBEntities())
                 {
+                    
                     var diseno = context.FIDE_DISENO_TB
                         .FirstOrDefault(x => x.ID_DISENO == id);
 
                     if (diseno != null)
                     {
+                        
+                        bool tieneFacturas = context.FIDE_FACTURACION_TB
+                            .Any(x => x.ID_DISENO == id);
+
+                        if (tieneFacturas)
+                        {
+                            TempData["ErrorCarrito"] =
+                                "No se puede eliminar un diseño que ya tiene una factura registrada.";
+
+                            return RedirectToAction(
+                                "ConsultarCarrito",
+                                "Carrito"
+                            );
+                        }
+
+                        
                         context.FIDE_DISENO_TB.Remove(diseno);
+
                         context.SaveChanges();
                     }
                 }
+
+                carrito.Remove(id);
+
+                Session[claveCarrito] = carrito;
+
+                TempData["ExitoCarrito"] =
+                    "El diseño se eliminó correctamente.";
 
                 return RedirectToAction(
                     "ConsultarCarrito",

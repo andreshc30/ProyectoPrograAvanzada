@@ -33,7 +33,7 @@ namespace ProyectoPA.Controllers
 
                 using (var context = new FIDE_DBEntities())
                 {
-                    
+
                     var diseno = context.SP_CONSULTAR_CARRITO()
                         .FirstOrDefault(x => x.ID_DISENO == idDiseno);
 
@@ -45,7 +45,7 @@ namespace ProyectoPA.Controllers
                         return View(model);
                     }
 
-                  
+
                     decimal subtotal =
                         diseno.PRECIO_MATERIAL +
                         diseno.PRECIO_TAMANO;
@@ -59,7 +59,7 @@ namespace ProyectoPA.Controllers
 
                     model.IdUsuario = idUsuario;
 
-                   
+
                     var direccion =
                         context.SP_CONSULTAR_DIRECCION_USUARIO(idUsuario)
                         .FirstOrDefault();
@@ -89,7 +89,7 @@ namespace ProyectoPA.Controllers
                             && !string.IsNullOrWhiteSpace(model.OtrosDetalles);
                     }
 
-                   
+
                     model.MetodosPago =
                         context.SP_CONSULTAR_METODOS_PAGO()
                         .Select(x => new SelectListItem
@@ -142,6 +142,7 @@ namespace ProyectoPA.Controllers
                     int idUsuario =
                         Convert.ToInt32(Session["IdUsuario"]);
 
+                  
                     var direccion =
                         context.SP_CONSULTAR_DIRECCION_USUARIO(idUsuario)
                         .FirstOrDefault();
@@ -165,12 +166,10 @@ namespace ProyectoPA.Controllers
                         );
                     }
 
-                 
+                  
                     bool metodoValido =
                         context.SP_CONSULTAR_METODOS_PAGO()
-                        .Any(x =>
-                            x.ID_METODO_PAGO == model.IdMetodoPago
-                        );
+                        .Any(x => x.ID_METODO_PAGO == model.IdMetodoPago);
 
                     if (!metodoValido)
                     {
@@ -184,13 +183,10 @@ namespace ProyectoPA.Controllers
                         );
                     }
 
-                    bool disenoValido =
-                        context.SP_CONSULTAR_CARRITO()
-                        .Any(x =>
-                            x.ID_DISENO == model.IdDiseno
-                        );
+                    var diseno = context.SP_CONSULTAR_CARRITO()
+                        .FirstOrDefault(x => x.ID_DISENO == model.IdDiseno);
 
-                    if (!disenoValido)
+                    if (diseno == null)
                     {
                         TempData["ErrorPago"] =
                             "No se encontró el diseño seleccionado.";
@@ -202,20 +198,75 @@ namespace ProyectoPA.Controllers
                         );
                     }
 
-                    TempData["ExitoPago"] =
-                        "¡Pago de prueba confirmado correctamente!";
+                   
+                    decimal subtotal =
+                        diseno.PRECIO_MATERIAL +
+                        diseno.PRECIO_TAMANO;
 
-                    return RedirectToAction(
-                        "RegistrarPago",
-                        "Pago",
-                        new { idDiseno = model.IdDiseno }
-                    );
+                    decimal iva =
+                        impuestoService.CalcularIVA(subtotal);
+
+                    decimal total = subtotal + iva;
+
+                    using (var transaccion =
+                        context.Database.BeginTransaction())
+                    {
+                        try
+                        {
+                            var resultadoFactura =
+                                context.SP_REGISTRAR_FACTURA(
+                                    "Placa Personalizada",
+                                    subtotal,
+                                    iva,
+                                    total,
+                                    diseno.ID_DISENO
+                                ).FirstOrDefault();
+
+                            if (resultadoFactura == null)
+                            {
+                                throw new Exception(
+                                    "No se pudo registrar la factura.");
+                            }
+
+                            int idFactura =
+                                Convert.ToInt32(resultadoFactura);
+
+                            var resultadoPago =
+                                context.SP_REGISTRAR_PAGO(
+                                    idFactura,
+                                    model.IdMetodoPago.Value,
+                                    total
+                                ).FirstOrDefault();
+
+                            if (resultadoPago == null)
+                            {
+                                throw new Exception(
+                                    "No se pudo registrar el pago.");
+                            }
+
+                            transaccion.Commit();
+
+                            TempData["ExitoPago"] =
+                                "¡Pago registrado correctamente!";
+
+                            return RedirectToAction(
+                                "RegistrarPago",
+                                "Pago",
+                                new { idDiseno = model.IdDiseno }
+                            );
+                        }
+                        catch
+                        {
+                            transaccion.Rollback();
+                            throw;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
             {
                 TempData["ErrorPago"] =
-                    "Ocurrió un error al confirmar el pago.";
+                    "Ocurrió un error al registrar el pago.";
 
                 return RedirectToAction(
                     "RegistrarPago",

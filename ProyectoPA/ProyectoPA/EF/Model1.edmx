@@ -771,6 +771,11 @@
           <Parameter Name="TOTAL" Type="decimal" Mode="In" />
           <Parameter Name="ID_DISENO" Type="int" Mode="In" />
         </Function>
+        <Function Name="SP_REGISTRAR_PAGO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID_FACTURA" Type="int" Mode="In" />
+          <Parameter Name="ID_METODO_PAGO" Type="int" Mode="In" />
+          <Parameter Name="MONTO" Type="decimal" Mode="In" />
+        </Function>
         <Function Name="SP_REGISTRAR_USUARIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="CEDULA" Type="nvarchar" Mode="In" />
           <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
@@ -1954,6 +1959,11 @@
             <Parameter Name="PRIMER_APELLIDO" Mode="In" Type="String" />
             <Parameter Name="SEGUNDO_APELLIDO" Mode="In" Type="String" />
           </FunctionImport>
+          <FunctionImport Name="SP_REGISTRAR_PAGO" ReturnType="Collection(Int32)">
+            <Parameter Name="ID_FACTURA" Mode="In" Type="Int32" />
+            <Parameter Name="ID_METODO_PAGO" Mode="In" Type="Int32" />
+            <Parameter Name="MONTO" Mode="In" Type="Decimal" />
+          </FunctionImport>
         </EntityContainer>
         <ComplexType Name="SP_ADMIN_LISTAR_CATEGORIAS_Result">
           <Property Type="Int32" Name="Id" Nullable="false" />
@@ -2600,6 +2610,7 @@
             </ResultMapping>
           </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="SP_CAMBIAR_DATOS_PERSONALES" FunctionName="FIDE_DBModel.Store.SP_CAMBIAR_DATOS_PERSONALES" />
+          <FunctionImportMapping FunctionImportName="SP_REGISTRAR_PAGO" FunctionName="FIDE_DBModel.Store.SP_REGISTRAR_PAGO" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
