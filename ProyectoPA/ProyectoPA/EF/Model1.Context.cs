@@ -47,6 +47,15 @@ namespace ProyectoPA.EF
         public virtual DbSet<FIDE_TELEFONO_TB> FIDE_TELEFONO_TB { get; set; }
         public virtual DbSet<FIDE_USUARIO_TB> FIDE_USUARIO_TB { get; set; }
     
+        public virtual int SP_ADMIN_CREAR_CANTONES(string nOMBRE)
+        {
+            var nOMBREParameter = nOMBRE != null ?
+                new ObjectParameter("NOMBRE", nOMBRE) :
+                new ObjectParameter("NOMBRE", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_CREAR_CANTONES", nOMBREParameter);
+        }
+    
         public virtual int SP_ADMIN_CREAR_CATEGORIAS(string nOMBRE, string dESCRIPCION)
         {
             var nOMBREParameter = nOMBRE != null ?
@@ -58,6 +67,15 @@ namespace ProyectoPA.EF
                 new ObjectParameter("DESCRIPCION", typeof(string));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_CREAR_CATEGORIAS", nOMBREParameter, dESCRIPCIONParameter);
+        }
+    
+        public virtual int SP_ADMIN_CREAR_DISTRITOS(string nOMBRE)
+        {
+            var nOMBREParameter = nOMBRE != null ?
+                new ObjectParameter("NOMBRE", nOMBRE) :
+                new ObjectParameter("NOMBRE", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_CREAR_DISTRITOS", nOMBREParameter);
         }
     
         public virtual int SP_ADMIN_CREAR_MATERIALES(string mATERIAL, Nullable<decimal> pRECIO)
@@ -110,6 +128,15 @@ namespace ProyectoPA.EF
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_CREAR_PLACAS", nOMBREParameter, dESCRIPCIONParameter, mATERIALParameter, tAMANOParameter, pRECIOParameter, iMAGEN_NOMBREParameter, dISPONIBLEParameter, iD_CATEGORIAParameter);
         }
     
+        public virtual int SP_ADMIN_CREAR_PROVINCIAS(string nOMBRE)
+        {
+            var nOMBREParameter = nOMBRE != null ?
+                new ObjectParameter("NOMBRE", nOMBRE) :
+                new ObjectParameter("NOMBRE", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_CREAR_PROVINCIAS", nOMBREParameter);
+        }
+    
         public virtual int SP_ADMIN_CREAR_TAMANOS(string tAMANO, Nullable<decimal> pRECIO)
         {
             var tAMANOParameter = tAMANO != null ?
@@ -123,6 +150,15 @@ namespace ProyectoPA.EF
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_CREAR_TAMANOS", tAMANOParameter, pRECIOParameter);
         }
     
+        public virtual int SP_ADMIN_DESACTIVAR_CANTONES(Nullable<int> iD_CANTON)
+        {
+            var iD_CANTONParameter = iD_CANTON.HasValue ?
+                new ObjectParameter("ID_CANTON", iD_CANTON) :
+                new ObjectParameter("ID_CANTON", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_DESACTIVAR_CANTONES", iD_CANTONParameter);
+        }
+    
         public virtual int SP_ADMIN_DESACTIVAR_CATEGORIAS(Nullable<int> iD)
         {
             var iDParameter = iD.HasValue ?
@@ -130,6 +166,15 @@ namespace ProyectoPA.EF
                 new ObjectParameter("ID", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_DESACTIVAR_CATEGORIAS", iDParameter);
+        }
+    
+        public virtual int SP_ADMIN_DESACTIVAR_DISTRITOS(Nullable<int> iD_DISTRITO)
+        {
+            var iD_DISTRITOParameter = iD_DISTRITO.HasValue ?
+                new ObjectParameter("ID_DISTRITO", iD_DISTRITO) :
+                new ObjectParameter("ID_DISTRITO", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_DESACTIVAR_DISTRITOS", iD_DISTRITOParameter);
         }
     
         public virtual int SP_ADMIN_DESACTIVAR_MATERIALES(Nullable<int> iD)
@@ -150,6 +195,15 @@ namespace ProyectoPA.EF
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_DESACTIVAR_PLACAS", iDParameter);
         }
     
+        public virtual int SP_ADMIN_DESACTIVAR_PROVINCIAS(Nullable<int> iD_PROVINCIA)
+        {
+            var iD_PROVINCIAParameter = iD_PROVINCIA.HasValue ?
+                new ObjectParameter("ID_PROVINCIA", iD_PROVINCIA) :
+                new ObjectParameter("ID_PROVINCIA", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_DESACTIVAR_PROVINCIAS", iD_PROVINCIAParameter);
+        }
+    
         public virtual int SP_ADMIN_DESACTIVAR_TAMANOS(Nullable<int> iD)
         {
             var iDParameter = iD.HasValue ?
@@ -157,6 +211,23 @@ namespace ProyectoPA.EF
                 new ObjectParameter("ID", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_DESACTIVAR_TAMANOS", iDParameter);
+        }
+    
+        public virtual int SP_ADMIN_EDITAR_CANTONES(Nullable<int> iD_CANTON, string nOMBRE, Nullable<int> iD_ESTADO)
+        {
+            var iD_CANTONParameter = iD_CANTON.HasValue ?
+                new ObjectParameter("ID_CANTON", iD_CANTON) :
+                new ObjectParameter("ID_CANTON", typeof(int));
+    
+            var nOMBREParameter = nOMBRE != null ?
+                new ObjectParameter("NOMBRE", nOMBRE) :
+                new ObjectParameter("NOMBRE", typeof(string));
+    
+            var iD_ESTADOParameter = iD_ESTADO.HasValue ?
+                new ObjectParameter("ID_ESTADO", iD_ESTADO) :
+                new ObjectParameter("ID_ESTADO", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_EDITAR_CANTONES", iD_CANTONParameter, nOMBREParameter, iD_ESTADOParameter);
         }
     
         public virtual int SP_ADMIN_EDITAR_CATEGORIAS(Nullable<int> iD, string nOMBRE, string dESCRIPCION, Nullable<int> iD_ESTADO)
@@ -178,6 +249,23 @@ namespace ProyectoPA.EF
                 new ObjectParameter("ID_ESTADO", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_EDITAR_CATEGORIAS", iDParameter, nOMBREParameter, dESCRIPCIONParameter, iD_ESTADOParameter);
+        }
+    
+        public virtual int SP_ADMIN_EDITAR_DISTRITOS(Nullable<int> iD_DISTRITO, string nOMBRE, Nullable<int> iD_ESTADO)
+        {
+            var iD_DISTRITOParameter = iD_DISTRITO.HasValue ?
+                new ObjectParameter("ID_DISTRITO", iD_DISTRITO) :
+                new ObjectParameter("ID_DISTRITO", typeof(int));
+    
+            var nOMBREParameter = nOMBRE != null ?
+                new ObjectParameter("NOMBRE", nOMBRE) :
+                new ObjectParameter("NOMBRE", typeof(string));
+    
+            var iD_ESTADOParameter = iD_ESTADO.HasValue ?
+                new ObjectParameter("ID_ESTADO", iD_ESTADO) :
+                new ObjectParameter("ID_ESTADO", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_EDITAR_DISTRITOS", iD_DISTRITOParameter, nOMBREParameter, iD_ESTADOParameter);
         }
     
         public virtual int SP_ADMIN_EDITAR_MATERIALES(Nullable<int> iD, string mATERIAL, Nullable<decimal> pRECIO, Nullable<int> iD_ESTADO)
@@ -246,6 +334,23 @@ namespace ProyectoPA.EF
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_EDITAR_PLACAS", iDParameter, nOMBREParameter, dESCRIPCIONParameter, mATERIALParameter, tAMANOParameter, pRECIOParameter, iMAGEN_NOMBREParameter, dISPONIBLEParameter, iD_CATEGORIAParameter, iD_ESTADOParameter);
         }
     
+        public virtual int SP_ADMIN_EDITAR_PROVINCIAS(Nullable<int> iD_PROVINCIA, string nOMBRE, Nullable<int> iD_ESTADO)
+        {
+            var iD_PROVINCIAParameter = iD_PROVINCIA.HasValue ?
+                new ObjectParameter("ID_PROVINCIA", iD_PROVINCIA) :
+                new ObjectParameter("ID_PROVINCIA", typeof(int));
+    
+            var nOMBREParameter = nOMBRE != null ?
+                new ObjectParameter("NOMBRE", nOMBRE) :
+                new ObjectParameter("NOMBRE", typeof(string));
+    
+            var iD_ESTADOParameter = iD_ESTADO.HasValue ?
+                new ObjectParameter("ID_ESTADO", iD_ESTADO) :
+                new ObjectParameter("ID_ESTADO", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_EDITAR_PROVINCIAS", iD_PROVINCIAParameter, nOMBREParameter, iD_ESTADOParameter);
+        }
+    
         public virtual int SP_ADMIN_EDITAR_TAMANOS(Nullable<int> iD, string tAMANO, Nullable<decimal> pRECIO, Nullable<int> iD_ESTADO)
         {
             var iDParameter = iD.HasValue ?
@@ -280,9 +385,19 @@ namespace ProyectoPA.EF
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ADMIN_ESTADO_RESENA", iDParameter, eSTADOParameter);
         }
     
+        public virtual ObjectResult<SP_ADMIN_LISTAR_CANTON_Result> SP_ADMIN_LISTAR_CANTON()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_LISTAR_CANTON_Result>("SP_ADMIN_LISTAR_CANTON");
+        }
+    
         public virtual ObjectResult<SP_ADMIN_LISTAR_CATEGORIAS_Result> SP_ADMIN_LISTAR_CATEGORIAS()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_LISTAR_CATEGORIAS_Result>("SP_ADMIN_LISTAR_CATEGORIAS");
+        }
+    
+        public virtual ObjectResult<SP_ADMIN_LISTAR_DISTRITO_Result> SP_ADMIN_LISTAR_DISTRITO()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_LISTAR_DISTRITO_Result>("SP_ADMIN_LISTAR_DISTRITO");
         }
     
         public virtual ObjectResult<SP_ADMIN_LISTAR_FACTURAS_Result> SP_ADMIN_LISTAR_FACTURAS()
@@ -300,6 +415,11 @@ namespace ProyectoPA.EF
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_LISTAR_PLACAS_Result>("SP_ADMIN_LISTAR_PLACAS");
         }
     
+        public virtual ObjectResult<SP_ADMIN_LISTAR_PROVINCIAS_Result> SP_ADMIN_LISTAR_PROVINCIAS()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_LISTAR_PROVINCIAS_Result>("SP_ADMIN_LISTAR_PROVINCIAS");
+        }
+    
         public virtual ObjectResult<SP_ADMIN_LISTAR_RESENAS_Result> SP_ADMIN_LISTAR_RESENAS()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_LISTAR_RESENAS_Result>("SP_ADMIN_LISTAR_RESENAS");
@@ -315,6 +435,15 @@ namespace ProyectoPA.EF
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_LISTAR_VENTAS_Result>("SP_ADMIN_LISTAR_VENTAS");
         }
     
+        public virtual ObjectResult<SP_ADMIN_OBTENER_CANTONES_Result> SP_ADMIN_OBTENER_CANTONES(Nullable<int> iD_CANTON)
+        {
+            var iD_CANTONParameter = iD_CANTON.HasValue ?
+                new ObjectParameter("ID_CANTON", iD_CANTON) :
+                new ObjectParameter("ID_CANTON", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_OBTENER_CANTONES_Result>("SP_ADMIN_OBTENER_CANTONES", iD_CANTONParameter);
+        }
+    
         public virtual ObjectResult<SP_ADMIN_OBTENER_CATEGORIAS_Result> SP_ADMIN_OBTENER_CATEGORIAS(Nullable<int> iD)
         {
             var iDParameter = iD.HasValue ?
@@ -322,6 +451,15 @@ namespace ProyectoPA.EF
                 new ObjectParameter("ID", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_OBTENER_CATEGORIAS_Result>("SP_ADMIN_OBTENER_CATEGORIAS", iDParameter);
+        }
+    
+        public virtual ObjectResult<SP_ADMIN_OBTENER_DISTRITO_Result> SP_ADMIN_OBTENER_DISTRITO(Nullable<int> iD_DISTRITO)
+        {
+            var iD_DISTRITOParameter = iD_DISTRITO.HasValue ?
+                new ObjectParameter("ID_DISTRITO", iD_DISTRITO) :
+                new ObjectParameter("ID_DISTRITO", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_OBTENER_DISTRITO_Result>("SP_ADMIN_OBTENER_DISTRITO", iD_DISTRITOParameter);
         }
     
         public virtual ObjectResult<SP_ADMIN_OBTENER_MATERIALES_Result> SP_ADMIN_OBTENER_MATERIALES(Nullable<int> iD)
@@ -340,6 +478,15 @@ namespace ProyectoPA.EF
                 new ObjectParameter("ID", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_OBTENER_PLACAS_Result>("SP_ADMIN_OBTENER_PLACAS", iDParameter);
+        }
+    
+        public virtual ObjectResult<SP_ADMIN_OBTENER_PROVINCIAS_Result> SP_ADMIN_OBTENER_PROVINCIAS(Nullable<int> iD_PROVINCIA)
+        {
+            var iD_PROVINCIAParameter = iD_PROVINCIA.HasValue ?
+                new ObjectParameter("ID_PROVINCIA", iD_PROVINCIA) :
+                new ObjectParameter("ID_PROVINCIA", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ADMIN_OBTENER_PROVINCIAS_Result>("SP_ADMIN_OBTENER_PROVINCIAS", iD_PROVINCIAParameter);
         }
     
         public virtual ObjectResult<SP_ADMIN_OBTENER_TAMANOS_Result> SP_ADMIN_OBTENER_TAMANOS(Nullable<int> iD)
@@ -387,6 +534,27 @@ namespace ProyectoPA.EF
                 new ObjectParameter("ID_ROL", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_ASIGNAR_ROL_USUARIO", iD_USUARIOParameter, iD_ROLParameter);
+        }
+    
+        public virtual int SP_CAMBIAR_DATOS_PERSONALES(Nullable<int> iD_USUARIO, string nOMBRE, string pRIMER_APELLIDO, string sEGUNDO_APELLIDO)
+        {
+            var iD_USUARIOParameter = iD_USUARIO.HasValue ?
+                new ObjectParameter("ID_USUARIO", iD_USUARIO) :
+                new ObjectParameter("ID_USUARIO", typeof(int));
+    
+            var nOMBREParameter = nOMBRE != null ?
+                new ObjectParameter("NOMBRE", nOMBRE) :
+                new ObjectParameter("NOMBRE", typeof(string));
+    
+            var pRIMER_APELLIDOParameter = pRIMER_APELLIDO != null ?
+                new ObjectParameter("PRIMER_APELLIDO", pRIMER_APELLIDO) :
+                new ObjectParameter("PRIMER_APELLIDO", typeof(string));
+    
+            var sEGUNDO_APELLIDOParameter = sEGUNDO_APELLIDO != null ?
+                new ObjectParameter("SEGUNDO_APELLIDO", sEGUNDO_APELLIDO) :
+                new ObjectParameter("SEGUNDO_APELLIDO", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_CAMBIAR_DATOS_PERSONALES", iD_USUARIOParameter, nOMBREParameter, pRIMER_APELLIDOParameter, sEGUNDO_APELLIDOParameter);
         }
     
         public virtual ObjectResult<SP_CONSULTAR_CARRITO_Result> SP_CONSULTAR_CARRITO()
@@ -610,27 +778,6 @@ namespace ProyectoPA.EF
                 new ObjectParameter("ID_USUARIO", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ROLES_USUARIO_Result>("SP_ROLES_USUARIO", iD_USUARIOParameter);
-        }
-    
-        public virtual int SP_CAMBIAR_DATOS_PERSONALES(Nullable<int> iD_USUARIO, string nOMBRE, string pRIMER_APELLIDO, string sEGUNDO_APELLIDO)
-        {
-            var iD_USUARIOParameter = iD_USUARIO.HasValue ?
-                new ObjectParameter("ID_USUARIO", iD_USUARIO) :
-                new ObjectParameter("ID_USUARIO", typeof(int));
-    
-            var nOMBREParameter = nOMBRE != null ?
-                new ObjectParameter("NOMBRE", nOMBRE) :
-                new ObjectParameter("NOMBRE", typeof(string));
-    
-            var pRIMER_APELLIDOParameter = pRIMER_APELLIDO != null ?
-                new ObjectParameter("PRIMER_APELLIDO", pRIMER_APELLIDO) :
-                new ObjectParameter("PRIMER_APELLIDO", typeof(string));
-    
-            var sEGUNDO_APELLIDOParameter = sEGUNDO_APELLIDO != null ?
-                new ObjectParameter("SEGUNDO_APELLIDO", sEGUNDO_APELLIDO) :
-                new ObjectParameter("SEGUNDO_APELLIDO", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_CAMBIAR_DATOS_PERSONALES", iD_USUARIOParameter, nOMBREParameter, pRIMER_APELLIDOParameter, sEGUNDO_APELLIDOParameter);
         }
     }
 }

@@ -1,0 +1,12 @@
+﻿@model ProyectoPA.Models.UsuarioModel
+<div class="container py-5">
+    @Html.Partial("_AdminNav")
+    <h2>Crear Distrito</h2>
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false)
+        <div class="mb-3">@Html.LabelFor(x => x.Distrito) @Html.TextBoxFor(x => x.Distrito, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.Distrito)</div>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        @Html.ActionLink("Volver", "MostrarDistrito", null, new { @class = "btn btn-outline-secondary" })
+    }
+</div>

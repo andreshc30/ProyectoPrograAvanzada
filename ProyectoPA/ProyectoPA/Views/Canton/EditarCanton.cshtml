@@ -1,0 +1,16 @@
+﻿@model ProyectoPA.Models.UsuarioModel
+<div class="container py-5">
+    @Html.Partial("_AdminNav")
+    <h2>Editar Cantón</h2>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false)
+        @Html.HiddenFor(x => x.IdCanton)
+        <div class="mb-3">@Html.LabelFor(x => x.Canton) @Html.TextBoxFor(x => x.Canton, new { @class = "form-control" }) @Html.ValidationMessageFor(x => x.Canton)</div>
+
+        <div class="mb-3">@Html.LabelFor(x => x.IdEstado) @Html.DropDownListFor(x => x.IdEstado, new SelectList(new[] { new { Id = 1, Nombre = "Activo" }, new { Id = 2, Nombre = "Inactivo" } }, "Id", "Nombre", Model.IdEstado), new { @class = "form-select" })</div>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        @Html.ActionLink("Volver", "MostrarCanton", null, new { @class = "btn btn-outline-secondary" })
+    }
+</div>

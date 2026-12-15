@@ -1,0 +1,41 @@
+﻿@model List<ProyectoPA.Models.UsuarioModel>
+<div class="container py-5">
+    @Html.Partial("_AdminNav")
+    <h2>Cantones</h2>
+    @Html.ActionLink("Nuevo registro", "CrearCanton", null, new { @class = "btn btn-primary mb-3" })
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>IdEstado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.IdCanton</td>
+                        <td>@item.Canton</td>
+                        <td>@(item.IdEstado == 1 ? "Activo" : "Inactivo")</td>
+                        <td>
+                            @Html.ActionLink("Editar", "EditarCanton", new { id = item.IdCanton }, new { @class = "btn btn-outline-primary" })
+                            @if (item.IdEstado == 1)
+                            {
+                                using (Html.BeginForm("Desactivar", "Canton", FormMethod.Post, new { @class = "d-inline form-desactivar" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("id", item.IdCanton)
+                                    <button class="btn btn-outline-danger" type="submit">Desactivar</button>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@Html.Partial("_ConfirmarDesactivacion")

@@ -151,6 +151,7 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AdminBaseController.cs" />
+    <Compile Include="Controllers\DistritoController.cs" />
     <Compile Include="Controllers\CarritoController.cs" />
     <Compile Include="Controllers\CatalogoController.cs" />
     <Compile Include="Controllers\CategoriaController.cs" />
@@ -163,8 +164,10 @@
     <Compile Include="Controllers\PagoController.cs" />
     <Compile Include="Controllers\PlacaController.cs" />
     <Compile Include="Controllers\PreguntasController.cs" />
+    <Compile Include="Controllers\CantonController.cs" />
     <Compile Include="Controllers\ResenaController.cs" />
     <Compile Include="Controllers\SuperAdminController.cs" />
+    <Compile Include="Controllers\ProvinciaController.cs" />
     <Compile Include="Controllers\TamanoController.cs" />
     <Compile Include="Controllers\UsuarioController.cs" />
     <Compile Include="Controllers\VentaController.cs" />
@@ -240,7 +243,13 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Model1.edmx</DependentUpon>
     </Compile>
+    <Compile Include="EF\SP_ADMIN_LISTAR_CANTON_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="EF\SP_ADMIN_LISTAR_CATEGORIAS_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\SP_ADMIN_LISTAR_DISTRITO_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="EF\SP_ADMIN_LISTAR_FACTURAS_Result.cs">
@@ -252,6 +261,9 @@
     <Compile Include="EF\SP_ADMIN_LISTAR_PLACAS_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="EF\SP_ADMIN_LISTAR_PROVINCIAS_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="EF\SP_ADMIN_LISTAR_RESENAS_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -261,13 +273,22 @@
     <Compile Include="EF\SP_ADMIN_LISTAR_VENTAS_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="EF\SP_ADMIN_OBTENER_CANTONES_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="EF\SP_ADMIN_OBTENER_CATEGORIAS_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\SP_ADMIN_OBTENER_DISTRITO_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="EF\SP_ADMIN_OBTENER_MATERIALES_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="EF\SP_ADMIN_OBTENER_PLACAS_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\SP_ADMIN_OBTENER_PROVINCIAS_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="EF\SP_ADMIN_OBTENER_TAMANOS_Result.cs">
@@ -312,14 +333,17 @@
     <Compile Include="Models\ResenaModel.cs" />
     <Compile Include="Models\TamanoModel.cs" />
     <Compile Include="Models\VentaModel.cs" />
+    <Compile Include="Services\DistritoService.cs" />
     <Compile Include="Services\CategoriaService.cs" />
     <Compile Include="Services\FacturaAdminService.cs" />
     <Compile Include="Services\ImpuestoService.cs" />
     <Compile Include="Services\MaterialService.cs" />
     <Compile Include="Services\PlacaService.cs" />
+    <Compile Include="Services\CantonService.cs" />
     <Compile Include="Services\ResenaService.cs" />
     <Compile Include="Models\RolUsuarioModel.cs" />
     <Compile Include="Models\SuperAdminModel.cs" />
+    <Compile Include="Services\ProvinciaService.cs" />
     <Compile Include="Services\TamanoService.cs" />
     <Compile Include="Models\UsuarioModel.cs" />
     <Compile Include="Models\CarritoModel.cs" />
@@ -593,6 +617,15 @@
     <Content Include="Views\Perfil\Index.cshtml" />
     <Content Include="Views\Perfil\EditarDatos.cshtml" />
     <Content Include="Views\Perfil\EditarDireccion.cshtml" />
+    <Content Include="Views\Provincia\CrearProvincia.cshtml" />
+    <Content Include="Views\Provincia\EditarProvincia.cshtml" />
+    <Content Include="Views\Provincia\MostrarProvincias.cshtml" />
+    <Content Include="Views\Canton\CrearCanton.cshtml" />
+    <Content Include="Views\Canton\EditarCanton.cshtml" />
+    <Content Include="Views\Canton\MostrarCanton.cshtml" />
+    <Content Include="Views\Distrito\CrearDistrito.cshtml" />
+    <Content Include="Views\Distrito\EditarDistrito.cshtml" />
+    <Content Include="Views\Distrito\MostrarDistrito.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

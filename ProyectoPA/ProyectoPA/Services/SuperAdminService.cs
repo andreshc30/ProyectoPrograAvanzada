@@ -58,7 +58,13 @@ namespace ProyectoPA.Services
 
                     TotalDisenos = db.FIDE_DISENO_TB.Count(),
 
-                    TotalSoporte = db.FIDE_SOPORTE_TB.Count()
+                    TotalSoporte = db.FIDE_SOPORTE_TB.Count(),
+
+                    TotalProvincias = db.FIDE_PROVINCIA_TB.Count(),
+
+                    TotalCantones = db.FIDE_CANTON_TB.Count(),
+
+                    TotalDistritos = db.FIDE_DISTRITO_TB.Count()
                 };
             }
         }

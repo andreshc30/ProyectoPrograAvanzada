@@ -53,6 +53,21 @@
                 Facturas
             </a>
 
+            <a href="@Url.Action("MostrarProvincias", "Provincia")"
+               class="btn @(controlador == "Provincia" ? "btn-primary" : "btn-outline-primary")">
+                Provincias
+            </a>
+
+            <a href="@Url.Action("MostrarCanton", "Canton")"
+               class="btn @(controlador == "Canton" ? "btn-primary" : "btn-outline-primary")">
+                Cantones
+            </a>
+
+            <a href="@Url.Action("MostrarDistrito", "Distrito")"
+               class="btn @(controlador == "Distrito" ? "btn-primary" : "btn-outline-primary")">
+                Distritos
+            </a>
+
         </div>
 
     </div>

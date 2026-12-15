@@ -26,5 +26,11 @@ namespace ProyectoPA.Models
         public int TotalDisenos { get; set; }
 
         public int TotalSoporte { get; set; }
+
+        public int TotalProvincias { get; set; }
+
+        public int TotalCantones { get; set; }
+
+        public int TotalDistritos { get; set; }
     }
 }

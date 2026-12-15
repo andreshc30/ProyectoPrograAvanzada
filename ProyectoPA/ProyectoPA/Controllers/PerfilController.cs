@@ -133,8 +133,7 @@ namespace ProyectoPA.Controllers
                             IdCanton = x.FIDE_DIRECCION_TB != null ? x.FIDE_DIRECCION_TB.ID_CANTON : 0,
                             IdDistrito = x.FIDE_DIRECCION_TB != null ? x.FIDE_DIRECCION_TB.ID_DISTRITO : 0,
                             OtrosDetalles = x.FIDE_DIRECCION_TB != null ? x.FIDE_DIRECCION_TB.OTROS_DETALLES : null
-                        })
-                        .FirstOrDefault();
+                        }).FirstOrDefault();
 
                     return View(response);
                 }
@@ -143,7 +142,7 @@ namespace ProyectoPA.Controllers
             {
                 ViewBag.Message = "Se presentó un error, consulte con el administrador.";
             }
-            return View();
+            return RedirectToAction("Index", "Perfil");
         }
 
         [HttpPost]
@@ -152,6 +151,7 @@ namespace ProyectoPA.Controllers
             try
             {
                 var idUsuario = Session["IdUsuario"] as int?;
+                model.IdUsuario = idUsuario.Value;
 
                 using (var context = new FIDE_DBEntities())
                 {

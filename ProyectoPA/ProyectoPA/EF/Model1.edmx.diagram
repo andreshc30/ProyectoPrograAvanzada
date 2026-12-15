@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="36b27cf127a2451ca5bb81e47c3d0ca4" Name="Diagram1">
+      <Diagram DiagramId="b34c586500fb46f7b1fd90fa92e70338" Name="Diagram1">
         <EntityTypeShape EntityType="FIDE_DBModel.FIDE_CANTON_TB" Width="1.5" PointX="3" PointY="10.25" IsExpanded="true" />
         <EntityTypeShape EntityType="FIDE_DBModel.FIDE_CATEGORIA_TB" Width="1.5" PointX="3" PointY="13" IsExpanded="true" />
         <EntityTypeShape EntityType="FIDE_DBModel.FIDE_DIRECCION_TB" Width="1.5" PointX="5.25" PointY="18.5" IsExpanded="true" />
