@@ -1,0 +1,78 @@
+﻿@model ProyectoPA.Models.UsuarioModel
+@{
+    ViewBag.Title = "Editar mi Dirección";
+
+    var usuario = Model ?? new ProyectoPA.Models.UsuarioModel();
+    var provincias = ViewBag.Provincias as List<ProyectoPA.EF.FIDE_PROVINCIA_TB> ?? new List<ProyectoPA.EF.FIDE_PROVINCIA_TB>();
+    var cantones = ViewBag.Cantones as List<ProyectoPA.EF.FIDE_CANTON_TB> ?? new List<ProyectoPA.EF.FIDE_CANTON_TB>();
+    var distritos = ViewBag.Distritos as List<ProyectoPA.EF.FIDE_DISTRITO_TB> ?? new List<ProyectoPA.EF.FIDE_DISTRITO_TB>();
+}
+
+<div class="container-fluid p-0 hero-header bg-light" style="min-height: 100vh;">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <div class="perfil-panel">
+                    <h3>Editar mi dirección</h3>
+                    <div class="linea-dorada"></div>
+
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Message</div>
+                    }
+
+                    @using (Html.BeginForm("EditarDireccion", "Perfil", FormMethod.Post, new { id = "direccionForm", @class = "text-start" }))
+                    {
+                        @Html.Hidden("IdUsuario", usuario.IdUsuario)
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label text-secondary">Provincia</label>
+                                <select id="IdProvincia" name="IdProvincia" class="form-select">
+                                    <option value="0">Seleccione</option>
+                                    @foreach (var provincia in provincias)
+                                    {
+                                        <option value="@provincia.ID_PROVINCIA" @(provincia.ID_PROVINCIA == usuario.IdProvincia ? "selected" : "")>@provincia.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-secondary">Cantón</label>
+                                <select id="IdCanton" name="IdCanton" class="form-select">
+                                    <option value="0">Seleccione</option>
+                                    @foreach (var canton in cantones)
+                                    {
+                                        <option value="@canton.ID_CANTON" @(canton.ID_CANTON == usuario.IdCanton ? "selected" : "")>@canton.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-secondary">Distrito</label>
+                                <select id="IdDistrito" name="IdDistrito" class="form-select">
+                                    <option value="0">Seleccione</option>
+                                    @foreach (var distrito in distritos)
+                                    {
+                                        <option value="@distrito.ID_DISTRITO" @(distrito.ID_DISTRITO == usuario.IdDistrito ? "selected" : "")>@distrito.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-secondary">Otros Detalles</label>
+                                @Html.TextAreaFor(m => m.OtrosDetalles, new { @class = "form-control", @rows = "3", @maxlength = "200", @placeholder = "Casa, color, referencias..." })
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn boton-ingresar text-uppercase px-4">Guardar dirección</button>
+                            <a href="@Url.Action("Index", "Perfil")" class="btn btn-outline-secondary text-uppercase px-4">Cancelar</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/assets/js/direccion.js"></script>
+}

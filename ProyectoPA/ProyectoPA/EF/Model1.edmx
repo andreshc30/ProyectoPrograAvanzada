@@ -703,9 +703,22 @@
         <Function Name="SP_ADMIN_OBTENER_TAMANOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID" Type="int" Mode="In" />
         </Function>
+        <Function Name="SP_AGREGAR_DIRECCION" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID_PROVINCIA" Type="int" Mode="In" />
+          <Parameter Name="ID_CANTON" Type="int" Mode="In" />
+          <Parameter Name="ID_DISTRITO" Type="int" Mode="In" />
+          <Parameter Name="OTROS_DETALLES" Type="nvarchar" Mode="In" />
+          <Parameter Name="ID_USUARIO" Type="int" Mode="In" />
+        </Function>
         <Function Name="SP_ASIGNAR_ROL_USUARIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID_USUARIO" Type="int" Mode="In" />
           <Parameter Name="ID_ROL" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_CAMBIAR_DATOS_PERSONALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID_USUARIO" Type="int" Mode="In" />
+          <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
+          <Parameter Name="PRIMER_APELLIDO" Type="nvarchar" Mode="In" />
+          <Parameter Name="SEGUNDO_APELLIDO" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="SP_CONSULTAR_CARRITO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="SP_CONSULTAR_DIRECCION_USUARIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
@@ -1775,72 +1788,6 @@
             <End Role="FIDE_USUARIO_TB" EntitySet="FIDE_USUARIO_TB" />
             <End Role="FIDE_TELEFONO_TB" EntitySet="FIDE_TELEFONO_TB" />
           </AssociationSet>
-          <FunctionImport Name="SP_ASIGNAR_ROL_USUARIO">
-            <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
-            <Parameter Name="ID_ROL" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="SP_CONSULTAR_CARRITO" ReturnType="Collection(FIDE_DBModel.SP_CONSULTAR_CARRITO_Result)" />
-          <FunctionImport Name="SP_CREAR_USUARIO" ReturnType="Collection(Int32)">
-            <Parameter Name="CEDULA" Mode="In" Type="String" />
-            <Parameter Name="NOMBRE" Mode="In" Type="String" />
-            <Parameter Name="PRIMER_APELLIDO" Mode="In" Type="String" />
-            <Parameter Name="SEGUNDO_APELLIDO" Mode="In" Type="String" />
-            <Parameter Name="PERFIL_URL" Mode="In" Type="String" />
-            <Parameter Name="CORREO" Mode="In" Type="String" />
-            <Parameter Name="ID_ESTADO" Mode="In" Type="Int32" />
-            <Parameter Name="CONTRASENA" Mode="In" Type="String" />
-            <Parameter Name="ID_DIRECCION" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="SP_DESACTIVAR_USUARIO">
-          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="SP_EDITAR_USUARIO" ReturnType="Collection(Int32)">
-            <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
-            <Parameter Name="CEDULA" Mode="In" Type="String" />
-            <Parameter Name="NOMBRE" Mode="In" Type="String" />
-            <Parameter Name="PRIMER_APELLIDO" Mode="In" Type="String" />
-            <Parameter Name="SEGUNDO_APELLIDO" Mode="In" Type="String" />
-            <Parameter Name="PERFIL_URL" Mode="In" Type="String" />
-            <Parameter Name="CORREO" Mode="In" Type="String" />
-            <Parameter Name="ID_ESTADO" Mode="In" Type="Int32" />
-            <Parameter Name="ID_DIRECCION" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="SP_INICIAR_SESION" ReturnType="Collection(FIDE_DBModel.SP_INICIAR_SESION_Result)">
-            <Parameter Name="CORREO" Mode="In" Type="String" />
-            <Parameter Name="CONTRASENA" Mode="In" Type="String" />
-          </FunctionImport>
-          <FunctionImport Name="SP_LISTAR_ROLES" ReturnType="Collection(FIDE_DBModel.SP_LISTAR_ROLES_Result)" />
-          <FunctionImport Name="SP_LISTAR_USUARIOS" ReturnType="Collection(FIDE_DBModel.SP_LISTAR_USUARIOS_Result)" />
-          <FunctionImport Name="SP_LISTAR_USUARIOS_ROLES" ReturnType="Collection(FIDE_DBModel.SP_LISTAR_USUARIOS_ROLES_Result)" />
-          <FunctionImport Name="SP_OBTENER_USUARIO" ReturnType="Collection(FIDE_DBModel.SP_OBTENER_USUARIO_Result)">
-          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="SP_QUITAR_ROL_USUARIO">
-            <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
-            <Parameter Name="ID_ROL" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="SP_REGISTRAR_FACTURA" ReturnType="Collection(Decimal)">
-            <Parameter Name="DETALLE" Mode="In" Type="String" />
-            <Parameter Name="SUBTOTAL" Mode="In" Type="Decimal" />
-            <Parameter Name="IMPUESTOS" Mode="In" Type="Decimal" />
-            <Parameter Name="TOTAL" Mode="In" Type="Decimal" />
-            <Parameter Name="ID_DISENO" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="SP_REGISTRAR_USUARIO">
-            <Parameter Name="CEDULA" Mode="In" Type="String" />
-            <Parameter Name="NOMBRE" Mode="In" Type="String" />
-            <Parameter Name="PRIMER_APELLIDO" Mode="In" Type="String" />
-            <Parameter Name="SEGUNDO_APELLIDO" Mode="In" Type="String" />
-            <Parameter Name="CORREO" Mode="In" Type="String" />
-            <Parameter Name="CONTRASENA" Mode="In" Type="String" />
-          </FunctionImport>
-          <FunctionImport Name="SP_ROLES_USUARIO" ReturnType="Collection(FIDE_DBModel.SP_ROLES_USUARIO_Result)">
-          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="SP_CONSULTAR_DIRECCION_USUARIO" ReturnType="Collection(FIDE_DBModel.SP_CONSULTAR_DIRECCION_USUARIO_Result)">
-          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="SP_CONSULTAR_METODOS_PAGO" ReturnType="Collection(FIDE_DBModel.SP_CONSULTAR_METODOS_PAGO_Result)" />
           <FunctionImport Name="SP_ADMIN_CREAR_CATEGORIAS">
             <Parameter Name="NOMBRE" Mode="In" Type="String" />
             <Parameter Name="DESCRIPCION" Mode="In" Type="String" />
@@ -1928,84 +1875,86 @@
           <FunctionImport Name="SP_ADMIN_OBTENER_TAMANOS" ReturnType="Collection(FIDE_DBModel.SP_ADMIN_OBTENER_TAMANOS_Result)">
           <Parameter Name="ID" Mode="In" Type="Int32" />
           </FunctionImport>
+          <FunctionImport Name="SP_AGREGAR_DIRECCION">
+            <Parameter Name="ID_PROVINCIA" Mode="In" Type="Int32" />
+            <Parameter Name="ID_CANTON" Mode="In" Type="Int32" />
+            <Parameter Name="ID_DISTRITO" Mode="In" Type="Int32" />
+            <Parameter Name="OTROS_DETALLES" Mode="In" Type="String" />
+            <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ASIGNAR_ROL_USUARIO">
+            <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+            <Parameter Name="ID_ROL" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_CONSULTAR_CARRITO" ReturnType="Collection(FIDE_DBModel.SP_CONSULTAR_CARRITO_Result)" />
+          <FunctionImport Name="SP_CONSULTAR_DIRECCION_USUARIO" ReturnType="Collection(FIDE_DBModel.SP_CONSULTAR_DIRECCION_USUARIO_Result)">
+          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_CONSULTAR_METODOS_PAGO" ReturnType="Collection(FIDE_DBModel.SP_CONSULTAR_METODOS_PAGO_Result)" />
+          <FunctionImport Name="SP_CREAR_USUARIO" ReturnType="Collection(Int32)">
+            <Parameter Name="CEDULA" Mode="In" Type="String" />
+            <Parameter Name="NOMBRE" Mode="In" Type="String" />
+            <Parameter Name="PRIMER_APELLIDO" Mode="In" Type="String" />
+            <Parameter Name="SEGUNDO_APELLIDO" Mode="In" Type="String" />
+            <Parameter Name="PERFIL_URL" Mode="In" Type="String" />
+            <Parameter Name="CORREO" Mode="In" Type="String" />
+            <Parameter Name="ID_ESTADO" Mode="In" Type="Int32" />
+            <Parameter Name="CONTRASENA" Mode="In" Type="String" />
+            <Parameter Name="ID_DIRECCION" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_DESACTIVAR_USUARIO">
+          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_EDITAR_USUARIO" ReturnType="Collection(Int32)">
+            <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+            <Parameter Name="CEDULA" Mode="In" Type="String" />
+            <Parameter Name="NOMBRE" Mode="In" Type="String" />
+            <Parameter Name="PRIMER_APELLIDO" Mode="In" Type="String" />
+            <Parameter Name="SEGUNDO_APELLIDO" Mode="In" Type="String" />
+            <Parameter Name="PERFIL_URL" Mode="In" Type="String" />
+            <Parameter Name="CORREO" Mode="In" Type="String" />
+            <Parameter Name="ID_ESTADO" Mode="In" Type="Int32" />
+            <Parameter Name="ID_DIRECCION" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_INICIAR_SESION" ReturnType="Collection(FIDE_DBModel.SP_INICIAR_SESION_Result)">
+            <Parameter Name="CORREO" Mode="In" Type="String" />
+            <Parameter Name="CONTRASENA" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SP_LISTAR_ROLES" ReturnType="Collection(FIDE_DBModel.SP_LISTAR_ROLES_Result)" />
+          <FunctionImport Name="SP_LISTAR_USUARIOS" ReturnType="Collection(FIDE_DBModel.SP_LISTAR_USUARIOS_Result)" />
+          <FunctionImport Name="SP_LISTAR_USUARIOS_ROLES" ReturnType="Collection(FIDE_DBModel.SP_LISTAR_USUARIOS_ROLES_Result)" />
+          <FunctionImport Name="SP_OBTENER_USUARIO" ReturnType="Collection(FIDE_DBModel.SP_OBTENER_USUARIO_Result)">
+          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_QUITAR_ROL_USUARIO">
+            <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+            <Parameter Name="ID_ROL" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_REGISTRAR_FACTURA" ReturnType="Collection(Decimal)">
+            <Parameter Name="DETALLE" Mode="In" Type="String" />
+            <Parameter Name="SUBTOTAL" Mode="In" Type="Decimal" />
+            <Parameter Name="IMPUESTOS" Mode="In" Type="Decimal" />
+            <Parameter Name="TOTAL" Mode="In" Type="Decimal" />
+            <Parameter Name="ID_DISENO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_REGISTRAR_USUARIO">
+            <Parameter Name="CEDULA" Mode="In" Type="String" />
+            <Parameter Name="NOMBRE" Mode="In" Type="String" />
+            <Parameter Name="PRIMER_APELLIDO" Mode="In" Type="String" />
+            <Parameter Name="SEGUNDO_APELLIDO" Mode="In" Type="String" />
+            <Parameter Name="CORREO" Mode="In" Type="String" />
+            <Parameter Name="CONTRASENA" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SP_ROLES_USUARIO" ReturnType="Collection(FIDE_DBModel.SP_ROLES_USUARIO_Result)">
+          <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SP_CAMBIAR_DATOS_PERSONALES">
+            <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
+            <Parameter Name="NOMBRE" Mode="In" Type="String" />
+            <Parameter Name="PRIMER_APELLIDO" Mode="In" Type="String" />
+            <Parameter Name="SEGUNDO_APELLIDO" Mode="In" Type="String" />
+          </FunctionImport>
         </EntityContainer>
-        <ComplexType Name="SP_CONSULTAR_CARRITO_Result">
-          <Property Type="Int32" Name="ID_DISENO" Nullable="false" />
-          <Property Type="String" Name="IMAGEN" Nullable="true" />
-          <Property Type="String" Name="TEXTO" Nullable="true" MaxLength="100" />
-          <Property Type="Int32" Name="ID_MATERIAL" Nullable="false" />
-          <Property Type="String" Name="MATERIAL" Nullable="false" MaxLength="50" />
-          <Property Type="Decimal" Name="PRECIO_MATERIAL" Nullable="false" Precision="10" Scale="2" />
-          <Property Type="Int32" Name="ID_TAMANO" Nullable="false" />
-          <Property Type="String" Name="TAMANO" Nullable="false" MaxLength="30" />
-          <Property Type="Decimal" Name="PRECIO_TAMANO" Nullable="false" Precision="10" Scale="2" />
-        </ComplexType>
-        <ComplexType Name="SP_INICIAR_SESION_Result">
-          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
-          <Property Type="String" Name="CEDULA" Nullable="false" MaxLength="20" />
-          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="PRIMER_APELLIDO" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="SEGUNDO_APELLIDO" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="CORREO" Nullable="false" MaxLength="50" />
-          <Property Type="Int32" Name="ID_ESTADO" Nullable="false" />
-          <Property Type="String" Name="CONTRASENA" Nullable="false" MaxLength="255" />
-          <Property Type="Int32" Name="ID_ROL" Nullable="false" />
-          <Property Type="String" Name="NOMBRE_ROL" Nullable="false" MaxLength="50" />
-        </ComplexType>
-        <ComplexType Name="SP_LISTAR_ROLES_Result">
-          <Property Type="Int32" Name="ID_ROL" Nullable="false" />
-          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
-          <Property Type="Int32" Name="ID_ESTADO" Nullable="false" />
-        </ComplexType>
-        <ComplexType Name="SP_LISTAR_USUARIOS_Result">
-          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
-          <Property Type="String" Name="CEDULA" Nullable="false" MaxLength="20" />
-          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="PRIMER_APELLIDO" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="SEGUNDO_APELLIDO" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="CORREO" Nullable="false" MaxLength="50" />
-          <Property Type="Int32" Name="ID_ESTADO" Nullable="false" />
-        </ComplexType>
-        <ComplexType Name="SP_LISTAR_USUARIOS_ROLES_Result">
-          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
-          <Property Type="String" Name="CEDULA" Nullable="false" MaxLength="20" />
-          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="PRIMER_APELLIDO" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="CORREO" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="ROL" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="ESTADO" Nullable="false" MaxLength="50" />
-        </ComplexType>
-        <ComplexType Name="SP_OBTENER_USUARIO_Result">
-          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
-          <Property Type="String" Name="CEDULA" Nullable="false" MaxLength="20" />
-          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="PRIMER_APELLIDO" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="SEGUNDO_APELLIDO" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="PERFIL_URL" Nullable="true" />
-          <Property Type="String" Name="CORREO" Nullable="false" MaxLength="50" />
-          <Property Type="Int32" Name="ID_ESTADO" Nullable="false" />
-          <Property Type="Int32" Name="ID_DIRECCION" Nullable="true" />
-        </ComplexType>
-        <ComplexType Name="SP_ROLES_USUARIO_Result">
-          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
-          <Property Type="Int32" Name="ID_ROL" Nullable="false" />
-          <Property Type="String" Name="ROL" Nullable="false" MaxLength="50" />
-        </ComplexType>
-        <ComplexType Name="SP_CONSULTAR_DIRECCION_USUARIO_Result">
-          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
-          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="PRIMER_APELLIDO" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="SEGUNDO_APELLIDO" Nullable="false" MaxLength="50" />
-          <Property Type="Int32" Name="ID_DIRECCION" Nullable="true" />
-          <Property Type="String" Name="PROVINCIA" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="CANTON" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="DISTRITO" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="OTROS_DETALLES" Nullable="true" MaxLength="200" />
-        </ComplexType>
-        <ComplexType Name="SP_CONSULTAR_METODOS_PAGO_Result">
-          <Property Type="Int32" Name="ID_METODO_PAGO" Nullable="false" />
-          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
-        </ComplexType>
         <ComplexType Name="SP_ADMIN_LISTAR_CATEGORIAS_Result">
           <Property Type="Int32" Name="Id" Nullable="false" />
           <Property Type="String" Name="Nombre" Nullable="false" MaxLength="50" />
@@ -2092,6 +2041,83 @@
           <Property Type="String" Name="Nombre" Nullable="false" MaxLength="30" />
           <Property Type="Decimal" Name="Precio" Nullable="false" Precision="10" Scale="2" />
           <Property Type="Int32" Name="IdEstado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_CONSULTAR_CARRITO_Result">
+          <Property Type="Int32" Name="ID_DISENO" Nullable="false" />
+          <Property Type="String" Name="IMAGEN" Nullable="true" />
+          <Property Type="String" Name="TEXTO" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="ID_MATERIAL" Nullable="false" />
+          <Property Type="String" Name="MATERIAL" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="PRECIO_MATERIAL" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="ID_TAMANO" Nullable="false" />
+          <Property Type="String" Name="TAMANO" Nullable="false" MaxLength="30" />
+          <Property Type="Decimal" Name="PRECIO_TAMANO" Nullable="false" Precision="10" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="SP_CONSULTAR_DIRECCION_USUARIO_Result">
+          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
+          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="PRIMER_APELLIDO" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="SEGUNDO_APELLIDO" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="ID_DIRECCION" Nullable="true" />
+          <Property Type="String" Name="PROVINCIA" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="CANTON" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DISTRITO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="OTROS_DETALLES" Nullable="true" MaxLength="200" />
+        </ComplexType>
+        <ComplexType Name="SP_CONSULTAR_METODOS_PAGO_Result">
+          <Property Type="Int32" Name="ID_METODO_PAGO" Nullable="false" />
+          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="SP_INICIAR_SESION_Result">
+          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
+          <Property Type="String" Name="CEDULA" Nullable="false" MaxLength="20" />
+          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="PRIMER_APELLIDO" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="SEGUNDO_APELLIDO" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="CORREO" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="ID_ESTADO" Nullable="false" />
+          <Property Type="String" Name="CONTRASENA" Nullable="false" MaxLength="255" />
+          <Property Type="Int32" Name="ID_ROL" Nullable="false" />
+          <Property Type="String" Name="NOMBRE_ROL" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="SP_LISTAR_ROLES_Result">
+          <Property Type="Int32" Name="ID_ROL" Nullable="false" />
+          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="ID_ESTADO" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_LISTAR_USUARIOS_Result">
+          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
+          <Property Type="String" Name="CEDULA" Nullable="false" MaxLength="20" />
+          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="PRIMER_APELLIDO" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="SEGUNDO_APELLIDO" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="CORREO" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="ID_ESTADO" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SP_LISTAR_USUARIOS_ROLES_Result">
+          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
+          <Property Type="String" Name="CEDULA" Nullable="false" MaxLength="20" />
+          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="PRIMER_APELLIDO" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="CORREO" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="ROL" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="ESTADO" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="SP_OBTENER_USUARIO_Result">
+          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
+          <Property Type="String" Name="CEDULA" Nullable="false" MaxLength="20" />
+          <Property Type="String" Name="NOMBRE" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="PRIMER_APELLIDO" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="SEGUNDO_APELLIDO" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="PERFIL_URL" Nullable="true" />
+          <Property Type="String" Name="CORREO" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="ID_ESTADO" Nullable="false" />
+          <Property Type="Int32" Name="ID_DIRECCION" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="SP_ROLES_USUARIO_Result">
+          <Property Type="Int32" Name="ID_USUARIO" Nullable="false" />
+          <Property Type="Int32" Name="ID_ROL" Nullable="false" />
+          <Property Type="String" Name="ROL" Nullable="false" MaxLength="50" />
         </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2308,126 +2334,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <FunctionImportMapping FunctionImportName="SP_ASIGNAR_ROL_USUARIO" FunctionName="FIDE_DBModel.Store.SP_ASIGNAR_ROL_USUARIO" />
-          <FunctionImportMapping FunctionImportName="SP_CONSULTAR_CARRITO" FunctionName="FIDE_DBModel.Store.SP_CONSULTAR_CARRITO">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_CONSULTAR_CARRITO_Result">
-                <ScalarProperty Name="ID_DISENO" ColumnName="ID_DISENO" />
-                <ScalarProperty Name="IMAGEN" ColumnName="IMAGEN" />
-                <ScalarProperty Name="TEXTO" ColumnName="TEXTO" />
-                <ScalarProperty Name="ID_MATERIAL" ColumnName="ID_MATERIAL" />
-                <ScalarProperty Name="MATERIAL" ColumnName="MATERIAL" />
-                <ScalarProperty Name="PRECIO_MATERIAL" ColumnName="PRECIO_MATERIAL" />
-                <ScalarProperty Name="ID_TAMANO" ColumnName="ID_TAMANO" />
-                <ScalarProperty Name="TAMANO" ColumnName="TAMANO" />
-                <ScalarProperty Name="PRECIO_TAMANO" ColumnName="PRECIO_TAMANO" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_CREAR_USUARIO" FunctionName="FIDE_DBModel.Store.SP_CREAR_USUARIO" />
-          <FunctionImportMapping FunctionImportName="SP_DESACTIVAR_USUARIO" FunctionName="FIDE_DBModel.Store.SP_DESACTIVAR_USUARIO" />
-          <FunctionImportMapping FunctionImportName="SP_EDITAR_USUARIO" FunctionName="FIDE_DBModel.Store.SP_EDITAR_USUARIO" />
-          <FunctionImportMapping FunctionImportName="SP_INICIAR_SESION" FunctionName="FIDE_DBModel.Store.SP_INICIAR_SESION">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_INICIAR_SESION_Result">
-                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
-                <ScalarProperty Name="CEDULA" ColumnName="CEDULA" />
-                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
-                <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
-                <ScalarProperty Name="SEGUNDO_APELLIDO" ColumnName="SEGUNDO_APELLIDO" />
-                <ScalarProperty Name="CORREO" ColumnName="CORREO" />
-                <ScalarProperty Name="ID_ESTADO" ColumnName="ID_ESTADO" />
-                <ScalarProperty Name="CONTRASENA" ColumnName="CONTRASENA" />
-                <ScalarProperty Name="ID_ROL" ColumnName="ID_ROL" />
-                <ScalarProperty Name="NOMBRE_ROL" ColumnName="NOMBRE_ROL" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_LISTAR_ROLES" FunctionName="FIDE_DBModel.Store.SP_LISTAR_ROLES">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_LISTAR_ROLES_Result">
-                <ScalarProperty Name="ID_ROL" ColumnName="ID_ROL" />
-                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
-                <ScalarProperty Name="ID_ESTADO" ColumnName="ID_ESTADO" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_LISTAR_USUARIOS" FunctionName="FIDE_DBModel.Store.SP_LISTAR_USUARIOS">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_LISTAR_USUARIOS_Result">
-                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
-                <ScalarProperty Name="CEDULA" ColumnName="CEDULA" />
-                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
-                <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
-                <ScalarProperty Name="SEGUNDO_APELLIDO" ColumnName="SEGUNDO_APELLIDO" />
-                <ScalarProperty Name="CORREO" ColumnName="CORREO" />
-                <ScalarProperty Name="ID_ESTADO" ColumnName="ID_ESTADO" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_LISTAR_USUARIOS_ROLES" FunctionName="FIDE_DBModel.Store.SP_LISTAR_USUARIOS_ROLES">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_LISTAR_USUARIOS_ROLES_Result">
-                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
-                <ScalarProperty Name="CEDULA" ColumnName="CEDULA" />
-                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
-                <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
-                <ScalarProperty Name="CORREO" ColumnName="CORREO" />
-                <ScalarProperty Name="ROL" ColumnName="ROL" />
-                <ScalarProperty Name="ESTADO" ColumnName="ESTADO" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_OBTENER_USUARIO" FunctionName="FIDE_DBModel.Store.SP_OBTENER_USUARIO">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_OBTENER_USUARIO_Result">
-                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
-                <ScalarProperty Name="CEDULA" ColumnName="CEDULA" />
-                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
-                <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
-                <ScalarProperty Name="SEGUNDO_APELLIDO" ColumnName="SEGUNDO_APELLIDO" />
-                <ScalarProperty Name="PERFIL_URL" ColumnName="PERFIL_URL" />
-                <ScalarProperty Name="CORREO" ColumnName="CORREO" />
-                <ScalarProperty Name="ID_ESTADO" ColumnName="ID_ESTADO" />
-                <ScalarProperty Name="ID_DIRECCION" ColumnName="ID_DIRECCION" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_QUITAR_ROL_USUARIO" FunctionName="FIDE_DBModel.Store.SP_QUITAR_ROL_USUARIO" />
-          <FunctionImportMapping FunctionImportName="SP_REGISTRAR_FACTURA" FunctionName="FIDE_DBModel.Store.SP_REGISTRAR_FACTURA" />
-          <FunctionImportMapping FunctionImportName="SP_REGISTRAR_USUARIO" FunctionName="FIDE_DBModel.Store.SP_REGISTRAR_USUARIO" />
-          <FunctionImportMapping FunctionImportName="SP_ROLES_USUARIO" FunctionName="FIDE_DBModel.Store.SP_ROLES_USUARIO">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ROLES_USUARIO_Result">
-                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
-                <ScalarProperty Name="ID_ROL" ColumnName="ID_ROL" />
-                <ScalarProperty Name="ROL" ColumnName="ROL" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_CONSULTAR_DIRECCION_USUARIO" FunctionName="FIDE_DBModel.Store.SP_CONSULTAR_DIRECCION_USUARIO">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_CONSULTAR_DIRECCION_USUARIO_Result">
-                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
-                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
-                <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
-                <ScalarProperty Name="SEGUNDO_APELLIDO" ColumnName="SEGUNDO_APELLIDO" />
-                <ScalarProperty Name="ID_DIRECCION" ColumnName="ID_DIRECCION" />
-                <ScalarProperty Name="PROVINCIA" ColumnName="PROVINCIA" />
-                <ScalarProperty Name="CANTON" ColumnName="CANTON" />
-                <ScalarProperty Name="DISTRITO" ColumnName="DISTRITO" />
-                <ScalarProperty Name="OTROS_DETALLES" ColumnName="OTROS_DETALLES" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_CONSULTAR_METODOS_PAGO" FunctionName="FIDE_DBModel.Store.SP_CONSULTAR_METODOS_PAGO">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_CONSULTAR_METODOS_PAGO_Result">
-                <ScalarProperty Name="ID_METODO_PAGO" ColumnName="ID_METODO_PAGO" />
-                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_CATEGORIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_CATEGORIAS" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_MATERIALES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_MATERIALES" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_PLACAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_PLACAS" />
@@ -2572,6 +2478,128 @@
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_AGREGAR_DIRECCION" FunctionName="FIDE_DBModel.Store.SP_AGREGAR_DIRECCION" />
+          <FunctionImportMapping FunctionImportName="SP_ASIGNAR_ROL_USUARIO" FunctionName="FIDE_DBModel.Store.SP_ASIGNAR_ROL_USUARIO" />
+          <FunctionImportMapping FunctionImportName="SP_CONSULTAR_CARRITO" FunctionName="FIDE_DBModel.Store.SP_CONSULTAR_CARRITO">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_CONSULTAR_CARRITO_Result">
+                <ScalarProperty Name="ID_DISENO" ColumnName="ID_DISENO" />
+                <ScalarProperty Name="IMAGEN" ColumnName="IMAGEN" />
+                <ScalarProperty Name="TEXTO" ColumnName="TEXTO" />
+                <ScalarProperty Name="ID_MATERIAL" ColumnName="ID_MATERIAL" />
+                <ScalarProperty Name="MATERIAL" ColumnName="MATERIAL" />
+                <ScalarProperty Name="PRECIO_MATERIAL" ColumnName="PRECIO_MATERIAL" />
+                <ScalarProperty Name="ID_TAMANO" ColumnName="ID_TAMANO" />
+                <ScalarProperty Name="TAMANO" ColumnName="TAMANO" />
+                <ScalarProperty Name="PRECIO_TAMANO" ColumnName="PRECIO_TAMANO" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_CONSULTAR_DIRECCION_USUARIO" FunctionName="FIDE_DBModel.Store.SP_CONSULTAR_DIRECCION_USUARIO">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_CONSULTAR_DIRECCION_USUARIO_Result">
+                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+                <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
+                <ScalarProperty Name="SEGUNDO_APELLIDO" ColumnName="SEGUNDO_APELLIDO" />
+                <ScalarProperty Name="ID_DIRECCION" ColumnName="ID_DIRECCION" />
+                <ScalarProperty Name="PROVINCIA" ColumnName="PROVINCIA" />
+                <ScalarProperty Name="CANTON" ColumnName="CANTON" />
+                <ScalarProperty Name="DISTRITO" ColumnName="DISTRITO" />
+                <ScalarProperty Name="OTROS_DETALLES" ColumnName="OTROS_DETALLES" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_CONSULTAR_METODOS_PAGO" FunctionName="FIDE_DBModel.Store.SP_CONSULTAR_METODOS_PAGO">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_CONSULTAR_METODOS_PAGO_Result">
+                <ScalarProperty Name="ID_METODO_PAGO" ColumnName="ID_METODO_PAGO" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_CREAR_USUARIO" FunctionName="FIDE_DBModel.Store.SP_CREAR_USUARIO" />
+          <FunctionImportMapping FunctionImportName="SP_DESACTIVAR_USUARIO" FunctionName="FIDE_DBModel.Store.SP_DESACTIVAR_USUARIO" />
+          <FunctionImportMapping FunctionImportName="SP_EDITAR_USUARIO" FunctionName="FIDE_DBModel.Store.SP_EDITAR_USUARIO" />
+          <FunctionImportMapping FunctionImportName="SP_INICIAR_SESION" FunctionName="FIDE_DBModel.Store.SP_INICIAR_SESION">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_INICIAR_SESION_Result">
+                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
+                <ScalarProperty Name="CEDULA" ColumnName="CEDULA" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+                <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
+                <ScalarProperty Name="SEGUNDO_APELLIDO" ColumnName="SEGUNDO_APELLIDO" />
+                <ScalarProperty Name="CORREO" ColumnName="CORREO" />
+                <ScalarProperty Name="ID_ESTADO" ColumnName="ID_ESTADO" />
+                <ScalarProperty Name="CONTRASENA" ColumnName="CONTRASENA" />
+                <ScalarProperty Name="ID_ROL" ColumnName="ID_ROL" />
+                <ScalarProperty Name="NOMBRE_ROL" ColumnName="NOMBRE_ROL" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_LISTAR_ROLES" FunctionName="FIDE_DBModel.Store.SP_LISTAR_ROLES">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_LISTAR_ROLES_Result">
+                <ScalarProperty Name="ID_ROL" ColumnName="ID_ROL" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+                <ScalarProperty Name="ID_ESTADO" ColumnName="ID_ESTADO" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_LISTAR_USUARIOS" FunctionName="FIDE_DBModel.Store.SP_LISTAR_USUARIOS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_LISTAR_USUARIOS_Result">
+                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
+                <ScalarProperty Name="CEDULA" ColumnName="CEDULA" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+                <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
+                <ScalarProperty Name="SEGUNDO_APELLIDO" ColumnName="SEGUNDO_APELLIDO" />
+                <ScalarProperty Name="CORREO" ColumnName="CORREO" />
+                <ScalarProperty Name="ID_ESTADO" ColumnName="ID_ESTADO" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_LISTAR_USUARIOS_ROLES" FunctionName="FIDE_DBModel.Store.SP_LISTAR_USUARIOS_ROLES">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_LISTAR_USUARIOS_ROLES_Result">
+                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
+                <ScalarProperty Name="CEDULA" ColumnName="CEDULA" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+                <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
+                <ScalarProperty Name="CORREO" ColumnName="CORREO" />
+                <ScalarProperty Name="ROL" ColumnName="ROL" />
+                <ScalarProperty Name="ESTADO" ColumnName="ESTADO" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_OBTENER_USUARIO" FunctionName="FIDE_DBModel.Store.SP_OBTENER_USUARIO">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_OBTENER_USUARIO_Result">
+                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
+                <ScalarProperty Name="CEDULA" ColumnName="CEDULA" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+                <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
+                <ScalarProperty Name="SEGUNDO_APELLIDO" ColumnName="SEGUNDO_APELLIDO" />
+                <ScalarProperty Name="PERFIL_URL" ColumnName="PERFIL_URL" />
+                <ScalarProperty Name="CORREO" ColumnName="CORREO" />
+                <ScalarProperty Name="ID_ESTADO" ColumnName="ID_ESTADO" />
+                <ScalarProperty Name="ID_DIRECCION" ColumnName="ID_DIRECCION" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_QUITAR_ROL_USUARIO" FunctionName="FIDE_DBModel.Store.SP_QUITAR_ROL_USUARIO" />
+          <FunctionImportMapping FunctionImportName="SP_REGISTRAR_FACTURA" FunctionName="FIDE_DBModel.Store.SP_REGISTRAR_FACTURA" />
+          <FunctionImportMapping FunctionImportName="SP_REGISTRAR_USUARIO" FunctionName="FIDE_DBModel.Store.SP_REGISTRAR_USUARIO" />
+          <FunctionImportMapping FunctionImportName="SP_ROLES_USUARIO" FunctionName="FIDE_DBModel.Store.SP_ROLES_USUARIO">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ROLES_USUARIO_Result">
+                <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
+                <ScalarProperty Name="ID_ROL" ColumnName="ID_ROL" />
+                <ScalarProperty Name="ROL" ColumnName="ROL" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_CAMBIAR_DATOS_PERSONALES" FunctionName="FIDE_DBModel.Store.SP_CAMBIAR_DATOS_PERSONALES" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

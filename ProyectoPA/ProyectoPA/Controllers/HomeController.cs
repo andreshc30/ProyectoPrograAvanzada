@@ -142,7 +142,7 @@ namespace ProyectoPA.Controllers
                     if (response != null)
                     {
                         var userIdCifrado = usuarioService.Cifrar(response.ID_USUARIO, TimeSpan.FromHours(1));
-                        var link = ConfigurationManager.AppSettings["UrlSistema"] + "Home/ChangePassword/" + userIdCifrado;
+                        var link = ConfigurationManager.AppSettings["UrlSistema"] + "Home/CambiarContrasena/" + userIdCifrado;
 
                         //Envío del correo con un mensaje que diga que ese código expira en 1 hora
 

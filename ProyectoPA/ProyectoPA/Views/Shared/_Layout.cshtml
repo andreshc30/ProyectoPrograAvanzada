@@ -10,7 +10,7 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <title>@ViewBag.Title - Salone</title>
+    <title>@ViewBag.Title</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="" name="keywords">
     <meta content="" name="description">
@@ -163,6 +163,13 @@
                         aria-labelledby="profile-dropdown">
 
                         <li>
+                            <a class="dropdown-item"
+                               href="@Url.Action("Index", "Perfil")">
+
+                                <i class="bi bi-person-circle"></i>
+                                Ver mi Perfil
+
+                            </a>
 
                             <a class="dropdown-item"
                                href="@Url.Action("CerrarSesion", "Home")">
@@ -171,6 +178,8 @@
                                 Cerrar Sesión
 
                             </a>
+
+
 
                         </li>
 

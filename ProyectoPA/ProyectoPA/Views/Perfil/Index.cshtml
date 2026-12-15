@@ -1,0 +1,160 @@
+﻿@model ProyectoPA.Models.UsuarioModel
+@{
+    ViewBag.Title = "Mi Perfil";
+}
+
+<div class="container-fluid p-0 hero-header bg-light" style="min-height: 100vh;">
+    <div class="container py-5">
+
+        <div class="text-center mb-5">
+            <h1 class="fw-bold" style="color: #1a1a1a; font-family: 'Playfair Display', serif;">Mi Perfil</h1>
+        </div>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-danger text-center">@ViewBag.Message</div>
+        }
+
+
+        <div class="row g-4">
+            <div class="col-12 col-lg-3">
+                <div class="perfil-menu nav flex-column nav-pills" id="perfil-tabs" role="tablist">
+                    <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-datos" type="button" role="tab">
+                        <i class="bi bi-person-circle"></i> Datos personales
+                    </button>
+                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-direccion" type="button" role="tab">
+                        <i class="bi bi-geo-alt"></i> Dirección
+                    </button>
+                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-pedidos" type="button" role="tab">
+                        <i class="bi bi-receipt"></i> Mis compras
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-9">
+                <div class="perfil-panel tab-content">
+                    <div class="tab-pane fade show active" id="tab-datos" role="tabpanel">
+                        <h3 class="seccion-titulo">Mis Datos Personales</h3>
+                        <div class="linea-dorada"></div>
+
+                        <div class="row g-4 align-items-center">
+                            <div class="col-12 col-md-4">
+                                @{
+                                    var nombreUsuario = $"{Model.Nombre} {Model.PrimerApellido} {Model.SegundoApellido}";
+                                    var partes = nombreUsuario.Split(
+                                        (char[])null,
+                                        StringSplitOptions.RemoveEmptyEntries
+                                    );
+
+                                    var iniciales = partes.Length > 3
+                                        ? $"{partes[0][0]}{partes[2][0]}".ToUpper()
+                                        : partes.Length > 1
+                                            ? $"{partes[0][0]}{partes[1][0]}".ToUpper()
+                                            : partes.Length > 0
+                                                ? partes[0][0].ToString().ToUpper()
+                                                : string.Empty;
+
+                                    <div class="perfil-avatar perfil-avatar-iniciales">@iniciales</div>
+                                }
+                                <div class="perfil-nombre">@Model.Nombre @Model.PrimerApellido</div>
+                            </div>
+
+                            <div class="col-12 col-md-8">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <span class="dato-label">Cédula</span>
+                                        <div class="dato-caja @(string.IsNullOrEmpty(Model.Cedula) ? "dato-vacio" : "")">
+                                            @(string.IsNullOrEmpty(Model.Cedula) ? "—" : Model.Cedula)
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <span class="dato-label">Nombre</span>
+                                        <div class="dato-caja @(string.IsNullOrEmpty(Model.Nombre) ? "dato-vacio" : "")">
+                                            @(string.IsNullOrEmpty(Model.Nombre) ? "—" : Model.Nombre)
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <span class="dato-label">Primer apellido</span>
+                                        <div class="dato-caja @(string.IsNullOrEmpty(Model.PrimerApellido) ? "dato-vacio" : "")">
+                                            @(string.IsNullOrEmpty(Model.PrimerApellido) ? "—" : Model.PrimerApellido)
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <span class="dato-label">Segundo apellido</span>
+                                        <div class="dato-caja @(string.IsNullOrEmpty(Model.SegundoApellido) ? "dato-vacio" : "")">
+                                            @(string.IsNullOrEmpty(Model.SegundoApellido) ? "—" : Model.SegundoApellido)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="@Url.Action("EditarDatos", "Perfil")" class="btn btn-outline-dark btn-editar-perfil text-uppercase mt-4">
+                            <i class="bi bi-pencil me-1"></i> Editar
+                        </a>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-direccion" role="tabpanel">
+                        <h3 class="seccion-titulo">Mi Dirección</h3>
+                        <div class="linea-dorada"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <span class="dato-label">Provincia</span>
+                                <div class="dato-caja @(string.IsNullOrEmpty(Model.Provincia) ? "dato-vacio" : "")">
+                                    @(string.IsNullOrEmpty(Model.Provincia) ? "—" : Model.Provincia)
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <span class="dato-label">Cantón</span>
+                                <div class="dato-caja @(string.IsNullOrEmpty(Model.Canton) ? "dato-vacio" : "")">
+                                    @(string.IsNullOrEmpty(Model.Canton) ? "—" : Model.Canton)
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <span class="dato-label">Distrito</span>
+                                <div class="dato-caja @(string.IsNullOrEmpty(Model.Distrito) ? "dato-vacio" : "")">
+                                    @(string.IsNullOrEmpty(Model.Distrito) ? "—" : Model.Distrito)
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <span class="dato-label">Otros detalles</span>
+                                <div class="dato-caja @(string.IsNullOrEmpty(Model.OtrosDetalles) ? "dato-vacio" : "")">
+                                    @(string.IsNullOrEmpty(Model.OtrosDetalles) ? "—" : Model.OtrosDetalles)
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="@Url.Action("EditarDireccion", "Perfil")" class="btn btn-outline-dark btn-editar-perfil text-uppercase mt-4">
+                            <i class="bi bi-pencil me-1"></i> Editar
+                        </a>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-pedidos" role="tabpanel">
+                        <h3 class="seccion-titulo">Mis Compras</h3>
+                        <div class="linea-dorada"></div>
+
+                        <div class="table-responsive">
+                            <table class="table align-middle tabla-compras">
+                                <thead>
+                                    <tr>
+                                        <th>Número de Factura</th>
+                                        <th>Fecha</th>
+                                        <th>Factura</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="3" class="text-center text-secondary py-4">Aún no tienes compras.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

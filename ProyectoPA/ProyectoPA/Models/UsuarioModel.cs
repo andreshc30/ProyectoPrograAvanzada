@@ -25,5 +25,14 @@ namespace ProyectoPA.Models
        public int? IdDireccion { get; set; }
 
         public string PerfilUrl { get; set; }
+
+        //Dirección
+        public int IdProvincia { get; set; }
+        public int IdCanton { get; set; }
+        public int IdDistrito { get; set; }
+        public string OtrosDetalles { get; set; }
+        public string Provincia { get; set; }
+        public string Canton { get; set; }
+        public string Distrito { get; set; }
     }
 }

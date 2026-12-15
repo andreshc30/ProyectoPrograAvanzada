@@ -1,0 +1,56 @@
+﻿@model ProyectoPA.Models.UsuarioModel
+@{
+    ViewBag.Title = "Editar mis Datos Personales";
+}
+
+<div class="container-fluid p-0 hero-header bg-light" style="min-height: 100vh;">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <div class="perfil-panel">
+                    <h3>Editar mis datos personales</h3>
+                    <div class="linea-dorada"></div>
+
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Message</div>
+                    }
+
+                    @using (Html.BeginForm("EditarDatos", "Perfil", FormMethod.Post, new { id = "datosPersonalesForm", @class = "text-start" }))
+                    {
+                        @Html.HiddenFor(m => m.IdUsuario)
+                        @Html.HiddenFor(m => m.PerfilUrl)
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary">Cédula</label>
+                                @Html.TextBoxFor(m => m.Cedula, new { @class = "form-control", @readonly = "readonly" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary">Nombre</label>
+                                @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary">Primer Apellido</label>
+                                @Html.TextBoxFor(m => m.PrimerApellido, new { @class = "form-control" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary">Segundo Apellido</label>
+                                @Html.TextBoxFor(m => m.SegundoApellido, new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn boton-ingresar text-uppercase px-4">Guardar cambios</button>
+                            <a href="@Url.Action("Index", "Perfil")" class="btn btn-outline-secondary text-uppercase px-4">Cancelar</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/assets/js/datos.js"></script>
+}
