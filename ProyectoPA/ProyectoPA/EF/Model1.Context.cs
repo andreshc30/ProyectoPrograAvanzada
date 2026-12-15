@@ -779,5 +779,22 @@ namespace ProyectoPA.EF
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<SP_ROLES_USUARIO_Result>("SP_ROLES_USUARIO", iD_USUARIOParameter);
         }
+    
+        public virtual ObjectResult<Nullable<int>> SP_REGISTRAR_PAGO(Nullable<int> iD_FACTURA, Nullable<int> iD_METODO_PAGO, Nullable<decimal> mONTO)
+        {
+            var iD_FACTURAParameter = iD_FACTURA.HasValue ?
+                new ObjectParameter("ID_FACTURA", iD_FACTURA) :
+                new ObjectParameter("ID_FACTURA", typeof(int));
+    
+            var iD_METODO_PAGOParameter = iD_METODO_PAGO.HasValue ?
+                new ObjectParameter("ID_METODO_PAGO", iD_METODO_PAGO) :
+                new ObjectParameter("ID_METODO_PAGO", typeof(int));
+    
+            var mONTOParameter = mONTO.HasValue ?
+                new ObjectParameter("MONTO", mONTO) :
+                new ObjectParameter("MONTO", typeof(decimal));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Nullable<int>>("SP_REGISTRAR_PAGO", iD_FACTURAParameter, iD_METODO_PAGOParameter, mONTOParameter);
+        }
     }
 }

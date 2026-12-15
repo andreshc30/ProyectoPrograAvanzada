@@ -616,15 +616,9 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Function Name="SP_ADMIN_CREAR_CANTONES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
-        </Function>
         <Function Name="SP_ADMIN_CREAR_CATEGORIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
           <Parameter Name="DESCRIPCION" Type="nvarchar" Mode="In" />
-        </Function>
-        <Function Name="SP_ADMIN_CREAR_DISTRITOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="SP_ADMIN_CREAR_MATERIALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="MATERIAL" Type="nvarchar" Mode="In" />
@@ -640,21 +634,12 @@
           <Parameter Name="DISPONIBLE" Type="bit" Mode="In" />
           <Parameter Name="ID_CATEGORIA" Type="int" Mode="In" />
         </Function>
-        <Function Name="SP_ADMIN_CREAR_PROVINCIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
-        </Function>
         <Function Name="SP_ADMIN_CREAR_TAMANOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="TAMANO" Type="nvarchar" Mode="In" />
           <Parameter Name="PRECIO" Type="decimal" Mode="In" />
         </Function>
-        <Function Name="SP_ADMIN_DESACTIVAR_CANTONES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="ID_CANTON" Type="int" Mode="In" />
-        </Function>
         <Function Name="SP_ADMIN_DESACTIVAR_CATEGORIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID" Type="int" Mode="In" />
-        </Function>
-        <Function Name="SP_ADMIN_DESACTIVAR_DISTRITOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="ID_DISTRITO" Type="int" Mode="In" />
         </Function>
         <Function Name="SP_ADMIN_DESACTIVAR_MATERIALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID" Type="int" Mode="In" />
@@ -662,26 +647,13 @@
         <Function Name="SP_ADMIN_DESACTIVAR_PLACAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID" Type="int" Mode="In" />
         </Function>
-        <Function Name="SP_ADMIN_DESACTIVAR_PROVINCIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="ID_PROVINCIA" Type="int" Mode="In" />
-        </Function>
         <Function Name="SP_ADMIN_DESACTIVAR_TAMANOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID" Type="int" Mode="In" />
-        </Function>
-        <Function Name="SP_ADMIN_EDITAR_CANTONES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="ID_CANTON" Type="int" Mode="In" />
-          <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
-          <Parameter Name="ID_ESTADO" Type="int" Mode="In" />
         </Function>
         <Function Name="SP_ADMIN_EDITAR_CATEGORIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID" Type="int" Mode="In" />
           <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
           <Parameter Name="DESCRIPCION" Type="nvarchar" Mode="In" />
-          <Parameter Name="ID_ESTADO" Type="int" Mode="In" />
-        </Function>
-        <Function Name="SP_ADMIN_EDITAR_DISTRITOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="ID_DISTRITO" Type="int" Mode="In" />
-          <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
           <Parameter Name="ID_ESTADO" Type="int" Mode="In" />
         </Function>
         <Function Name="SP_ADMIN_EDITAR_MATERIALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
@@ -702,11 +674,6 @@
           <Parameter Name="ID_CATEGORIA" Type="int" Mode="In" />
           <Parameter Name="ID_ESTADO" Type="int" Mode="In" />
         </Function>
-        <Function Name="SP_ADMIN_EDITAR_PROVINCIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="ID_PROVINCIA" Type="int" Mode="In" />
-          <Parameter Name="NOMBRE" Type="nvarchar" Mode="In" />
-          <Parameter Name="ID_ESTADO" Type="int" Mode="In" />
-        </Function>
         <Function Name="SP_ADMIN_EDITAR_TAMANOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID" Type="int" Mode="In" />
           <Parameter Name="TAMANO" Type="nvarchar" Mode="In" />
@@ -717,33 +684,21 @@
           <Parameter Name="ID" Type="int" Mode="In" />
           <Parameter Name="ESTADO" Type="int" Mode="In" />
         </Function>
-        <Function Name="SP_ADMIN_LISTAR_CANTON" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="SP_ADMIN_LISTAR_CATEGORIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
-        <Function Name="SP_ADMIN_LISTAR_DISTRITO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="SP_ADMIN_LISTAR_FACTURAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="SP_ADMIN_LISTAR_MATERIALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="SP_ADMIN_LISTAR_PLACAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
-        <Function Name="SP_ADMIN_LISTAR_PROVINCIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="SP_ADMIN_LISTAR_RESENAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="SP_ADMIN_LISTAR_TAMANOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="SP_ADMIN_LISTAR_VENTAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
-        <Function Name="SP_ADMIN_OBTENER_CANTONES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="ID_CANTON" Type="int" Mode="In" />
-        </Function>
         <Function Name="SP_ADMIN_OBTENER_CATEGORIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID" Type="int" Mode="In" />
-        </Function>
-        <Function Name="SP_ADMIN_OBTENER_DISTRITO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="ID_DISTRITO" Type="int" Mode="In" />
         </Function>
         <Function Name="SP_ADMIN_OBTENER_MATERIALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID" Type="int" Mode="In" />
         </Function>
         <Function Name="SP_ADMIN_OBTENER_PLACAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID" Type="int" Mode="In" />
-        </Function>
-        <Function Name="SP_ADMIN_OBTENER_PROVINCIAS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="ID_PROVINCIA" Type="int" Mode="In" />
         </Function>
         <Function Name="SP_ADMIN_OBTENER_TAMANOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ID" Type="int" Mode="In" />
@@ -815,6 +770,11 @@
           <Parameter Name="IMPUESTOS" Type="decimal" Mode="In" />
           <Parameter Name="TOTAL" Type="decimal" Mode="In" />
           <Parameter Name="ID_DISENO" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SP_REGISTRAR_PAGO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID_FACTURA" Type="int" Mode="In" />
+          <Parameter Name="ID_METODO_PAGO" Type="int" Mode="In" />
+          <Parameter Name="MONTO" Type="decimal" Mode="In" />
         </Function>
         <Function Name="SP_REGISTRAR_USUARIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="CEDULA" Type="nvarchar" Mode="In" />
@@ -2044,6 +2004,11 @@
           <FunctionImport Name="SP_ROLES_USUARIO" ReturnType="Collection(FIDE_DBModel.SP_ROLES_USUARIO_Result)">
           <Parameter Name="ID_USUARIO" Mode="In" Type="Int32" />
           </FunctionImport>
+          <FunctionImport Name="SP_REGISTRAR_PAGO" ReturnType="Collection(Int32)">
+            <Parameter Name="ID_FACTURA" Mode="In" Type="Int32" />
+            <Parameter Name="ID_METODO_PAGO" Mode="In" Type="Int32" />
+            <Parameter Name="MONTO" Mode="In" Type="Decimal" />
+          </FunctionImport>
         </EntityContainer>
         <ComplexType Name="SP_ADMIN_LISTAR_CANTON_Result">
           <Property Type="Int32" Name="IdCanton" Nullable="false" />
@@ -2454,52 +2419,25 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_CANTONES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_CANTONES" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_CATEGORIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_CATEGORIAS" />
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_DISTRITOS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_DISTRITOS" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_MATERIALES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_MATERIALES" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_PLACAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_PLACAS" />
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_PROVINCIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_PROVINCIAS" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_CREAR_TAMANOS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_CREAR_TAMANOS" />
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_DESACTIVAR_CANTONES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_DESACTIVAR_CANTONES" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_DESACTIVAR_CATEGORIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_DESACTIVAR_CATEGORIAS" />
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_DESACTIVAR_DISTRITOS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_DESACTIVAR_DISTRITOS" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_DESACTIVAR_MATERIALES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_DESACTIVAR_MATERIALES" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_DESACTIVAR_PLACAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_DESACTIVAR_PLACAS" />
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_DESACTIVAR_PROVINCIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_DESACTIVAR_PROVINCIAS" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_DESACTIVAR_TAMANOS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_DESACTIVAR_TAMANOS" />
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_EDITAR_CANTONES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_EDITAR_CANTONES" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_EDITAR_CATEGORIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_EDITAR_CATEGORIAS" />
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_EDITAR_DISTRITOS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_EDITAR_DISTRITOS" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_EDITAR_MATERIALES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_EDITAR_MATERIALES" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_EDITAR_PLACAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_EDITAR_PLACAS" />
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_EDITAR_PROVINCIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_EDITAR_PROVINCIAS" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_EDITAR_TAMANOS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_EDITAR_TAMANOS" />
           <FunctionImportMapping FunctionImportName="SP_ADMIN_ESTADO_RESENA" FunctionName="FIDE_DBModel.Store.SP_ADMIN_ESTADO_RESENA" />
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_CANTON" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_CANTON">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_CANTON_Result">
-                <ScalarProperty Name="IdCanton" ColumnName="IdCanton" />
-                <ScalarProperty Name="Canton" ColumnName="Canton" />
-                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_CATEGORIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_CATEGORIAS">
             <ResultMapping>
               <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_CATEGORIAS_Result">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Nombre" ColumnName="Nombre" />
                 <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
-                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_DISTRITO" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_DISTRITO">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_DISTRITO_Result">
-                <ScalarProperty Name="IdDistrito" ColumnName="IdDistrito" />
-                <ScalarProperty Name="Distrito" ColumnName="Distrito" />
                 <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
               </ComplexTypeMapping>
             </ResultMapping>
@@ -2543,15 +2481,6 @@
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_PROVINCIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_PROVINCIAS">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_PROVINCIAS_Result">
-                <ScalarProperty Name="IdProvincia" ColumnName="IdProvincia" />
-                <ScalarProperty Name="Provincia" ColumnName="Provincia" />
-                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="SP_ADMIN_LISTAR_RESENAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_LISTAR_RESENAS">
             <ResultMapping>
               <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_LISTAR_RESENAS_Result">
@@ -2588,30 +2517,12 @@
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_OBTENER_CANTONES" FunctionName="FIDE_DBModel.Store.SP_ADMIN_OBTENER_CANTONES">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_OBTENER_CANTONES_Result">
-                <ScalarProperty Name="IdCanton" ColumnName="IdCanton" />
-                <ScalarProperty Name="NombreCanton" ColumnName="NombreCanton" />
-                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="SP_ADMIN_OBTENER_CATEGORIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_OBTENER_CATEGORIAS">
             <ResultMapping>
               <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_OBTENER_CATEGORIAS_Result">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Nombre" ColumnName="Nombre" />
                 <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
-                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_OBTENER_DISTRITO" FunctionName="FIDE_DBModel.Store.SP_ADMIN_OBTENER_DISTRITO">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_OBTENER_DISTRITO_Result">
-                <ScalarProperty Name="IdDistrito" ColumnName="IdDistrito" />
-                <ScalarProperty Name="Distrito" ColumnName="Distrito" />
                 <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
               </ComplexTypeMapping>
             </ResultMapping>
@@ -2638,15 +2549,6 @@
                 <ScalarProperty Name="ImagenNombre" ColumnName="ImagenNombre" />
                 <ScalarProperty Name="Disponible" ColumnName="Disponible" />
                 <ScalarProperty Name="IdCategoria" ColumnName="IdCategoria" />
-                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_ADMIN_OBTENER_PROVINCIAS" FunctionName="FIDE_DBModel.Store.SP_ADMIN_OBTENER_PROVINCIAS">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="FIDE_DBModel.SP_ADMIN_OBTENER_PROVINCIAS_Result">
-                <ScalarProperty Name="IdProvincia" ColumnName="IdProvincia" />
-                <ScalarProperty Name="Provincia" ColumnName="Provincia" />
                 <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
               </ComplexTypeMapping>
             </ResultMapping>
@@ -2783,6 +2685,7 @@
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_REGISTRAR_PAGO" FunctionName="FIDE_DBModel.Store.SP_REGISTRAR_PAGO" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
